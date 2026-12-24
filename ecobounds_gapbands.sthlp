@@ -1,4 +1,5 @@
 {smcl}
+{pstd}Research beta 0.7.0-beta. Full beta regression deferred; see VALIDATION.md.
 {title:ecobounds gapbands -- simultaneous fixed-weight cluster bands}
 {p 4 4 2}{cmd:ecobounds gapbands, parameter(varname) cluster(varname) share(varname) weight(varname) delta(#) [level(#)]}
 {p 4 4 2}One row per parameter and independent cluster. Parameter codes 1=p, 2=dP, 3=dN, 4=t (see {help ecobounds_gapproj}). All four required. Shares in [0,1], positive fixed weights. Weights normalized separately per parameter. Cluster IDs must be unique within parameter; dependence across parameters is permitted. Level defaults to 95.

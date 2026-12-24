@@ -1,4 +1,4 @@
-*! ecobounds_gapbands 0.6.0-alpha
+*! ecobounds_gapbands 0.7.0-beta 24dec2026
 program define ecobounds_gapbands, rclass
     version 17.0
     syntax , PARAMeter(varname numeric) CLuster(varname numeric) SHARE(varname numeric) WEIGHT(varname numeric) DELTA(real) [Level(real 95)]

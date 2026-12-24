@@ -1,0 +1,98 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,longtable,hyperref}
+\hypersetup{hidelinks}
+\title{ecobounds: User and Methods Manual\\\large Version 0.7.0-beta}
+\author{Badr ABOUFARASSE\\ecomicro research project}
+\date{December 2026}
+\begin{document}\maketitle
+\begin{abstract}This manual documents finite-support partial identification of weighted policy incidence, uncertainty projection and a specialized two-group vulnerability contrast. The software is a research prototype, not a demand estimator or a general complex-survey inference procedure. Historical native Stata 18 MP tests passed for 1,534 cumulative technical scenarios; full beta regression is deferred.\end{abstract}
+\tableofcontents\newpage
+\section{Getting started}
+Extract the research archive. In Stata, change to its root, save any active data, then run:
+\begin{verbatim}
+net install ecobounds, from("/absolute/path/to/distribution") replace
+ecobounds buildinfo
+help ecobounds
+\end{verbatim}
+The beta installation has been confirmed. Stata 17 is the syntax target; native evidence is from Stata 18 MP. This manual accompanies the research beta.
+\section{Identification model}
+Let $h$ index households, $g$ disjoint groups, $s$ finite states, $w_h>0$ fixed weights and $c_{hs}$ finite costs. Let $A_h$ denote admissible states. Conditional coupling probabilities $z_{hs}$ obey
+\begin{align*}
+z_{hs}&\geq0,\quad \sum_s z_{hs}=1,\quad z_{hs}=0\ (s\notin A_h),\\
+L_{gs}&\leq \sum_{h\in g}w_h z_{hs}/W_g\leq U_{gs},\quad W_g=\sum_{h\in g}w_h.
+\end{align*}
+Minimize and maximize $\sum_{hs}w_h c_{hs}z_{hs}/\sum_h w_h$. The feasible polytope is compact; when nonempty the linear objective attains both endpoints and convex combinations attain all intermediate values. Thus bounds are sharp for fractional couplings under the stated model, not necessarily integer assignments. For policy comparison replace costs by $c^A-c^B$ on the same coupling. Subtracting separately optimized endpoints generally loses sharpness.
+\subsection{Binary algorithm and general LP}
+With two states, write $z_{h1}=x_h$ and $z_{h0}=1-x_h$. The objective is a constant plus weighted differences $w_h(c_{h1}-c_{h0})x_h$. Forced states fix some $x_h$. For a fixed feasible state-one mass, exchanging mass from a higher difference to a lower difference cannot increase the minimum. Sorting therefore solves the fractional allocation; with interval margins the optimum may occur inside the interval when differences change sign. Reverse the order for maximization. General finite-state problems use Mata LinearProgram. The dense coefficient-cell guard defaults to 2 million per group, not a process memory guarantee. Default tolerance is $10^{-8}$; witness checks use ten times tolerance. Numerical checks do not certify exact floating-point optimality.
+\section{Data contract and core commands}
+One row per household-state pair, numeric globally unique household ID, numeric group and state keys, positive constant household weight within ID. Explicit rectangular state grid within each group. Retain forbidden rows with allowed=0; missing costs only on forbidden rows. No silent case deletion. Margins file has exactly matching group-state keys and lower/upper fractions. Use [0,1] for unknown cells, or unrestricted for all cells. No overlapping margins or string keys.
+\begin{verbatim}
+ecobounds solve loss, id(hhid) state(state) group(cell) ///
+    weight(hhwt) allowed(allowed) margins("margins.dta") ///
+    saving("witness.dta") replace
+return list
+matrix list r(groups)
+ecobounds report using "witness.dta"
+\end{verbatim}
+The solve and compare commands return lower, upper, width, household count, total weight, residual and group matrix. Group columns are group, N\_hh, weight, lower, upper, width, engine, residual. Engine 1 is binary and 2 LP. Check uses a zero objective for feasibility. Report recomputes witness feasibility and means; it does not certify optimality of an edited file. The witness schema version is distinct from the software version.
+\section{Stylized welfare calculation}
+The separate command \texttt{ecobounds\_cv} assumes $u=x^{1-a}(q_c+q_d)^a$, composite price one, baseline budget $m$, energy price $p_0$, and clean capacity $K$. For unconstrained energy price $p$, expenditure is $E(p)=m(p/p_0)^a$ and compensated quantity $Q(p)=aE(p)/p$. If $p_c\ge p_d$, expenditure is $E(p_d)$. Otherwise, for $K\ge Q(p_c)$ it is $E(p_c)$; for $K\le Q(p_d)$ it is $E(p_d)-(p_d-p_c)K$; in between it is
+\[ (1-a)m(am/(p_0K))^{a/(1-a)}+p_cK.\]
+These regimes follow from cost minimization with identical service efficiency and a kink at capacity. CV is expenditure minus $m$; positive denotes loss. No estimated QUAIDS, causal effect, or infinite cost handling.
+\begin{verbatim}
+ecobounds_cv, budget(m) alpha(a) p0(p0) pclean(pc) ///
+    pdirty(pd) cap(cap) generate(cv)
+\end{verbatim}
+\section{Inference and method selection}
+Identification intervals condition on inputs. Confidence regions require a sampling model. For binomial counts $k,n$, use equal-tailed Clopper--Pearson bounds with tail $\gamma=\alpha/(2J)$ across $J$ cells: lower beta quantile $(k,n-k+1)$, upper beta quantile $(k+1,n-k)$, with endpoints zero and one for boundary counts. The union bound gives simultaneous coverage at least $1-\alpha$. On that event every true feasible coupling is in the projected region, so the entire identified interval is covered. This argument assumes valid marginal sampling laws and exact numerical evaluation. Dependence across cells is permitted.
+\begin{longtable}{p{.22\linewidth}p{.68\linewidth}}
+\toprule Command & Required setting and target\\\midrule
+infer & Fixed roster, known costs/support, IID conditional group counts in counts() file.\\
+popinfer & Known finite types, known costs/support, two IID categorical samples; unconditional group-state counts.\\
+clusterbands & Independent bounded cluster contributions, fixed weights; writes marginal bands.\\
+costbands & Independent bounded draws within each edge, known ex ante range; writes cost bands.\\
+bandinfer & Externally justified joint marginal and cost bands; fixed roster outer projection.\\
+gap & Fixed masses and pooled fallback mass; conditional two-group bounds.\\
+gapinfer & Fixed masses, IID binomial pooled event counts.\\
+gapproj & Externally justified simultaneous bands on four parameters.\\
+gapbands & Independent bounded cluster contributions, fixed weights, four parameters.\\\bottomrule
+\end{longtable}
+For independent bounded cluster shares $X_j\in[0,1]$ and fixed normalized weights $a_j$, Hoeffding yields radius $\sqrt{\log(2J/\alpha)\sum_j a_j^2/2}$, clipped to [0,1]. For independent cost draws with known common width $R$ and $n$ draws, the radius is $R\sqrt{\log(2J/\alpha)/(2n)}$. A sample range is not proof of a population bound. Binary complementary margins in clusterbands count as one event; singleton states are exact. Allocate error jointly across separately constructed cost and marginal bands. Nonnegative coupling masses justify minimizing lower costs and maximizing upper costs for an outer region. No automatic survey-design, fitted-model, or bootstrap coverage.
+\section{Two-group vulnerability}
+Let $c_P,c_N>0$ be clean masses, $d_P,d_N\ge0$ dirty masses, $C=c_P+c_N$, $p=c_P/C$, $t=T/C$ pooled fallback event rate. Define $D_g=d_g/(c_g+d_g)$. With $q_g$ conditional fallback event rates, $t=pq_P+(1-p)q_N$, $|q_P-q_N|\le\delta$. Put $x=pq_P$. Feasibility implies
+\begin{align*}
+a&=\max(0,t-(1-p),p[t-\delta(1-p)]),\\
+b&=\min(p,t,p[t+\delta(1-p)]).
+\end{align*}
+The contrast $D_P-D_N+(1-D_P)x/p-(1-D_N)(t-x)/(1-p)$ is nondecreasing in $x$, so evaluate at $a,b$. The implementation uses the numerically stable difference $h=q_P-q_N$, with $q_P=t+(1-p)h$ and $q_N=t-ph$. Its feasible interval is the intersection of $[-\delta,\delta]$, $[-t/(1-p),(1-t)/(1-p)]$ and $[(t-1)/p,t/p]$. This proves sharpness conditional on fixed inputs. The gapinfer command projects the binomial interval for $t$; extrema occur at endpoints and feasible piecewise-linear knots.
+\begin{verbatim}
+ecobounds gap, cp(800) cn(1200) dp(200) dn(100) ///
+    total(600) delta(.1)
+ecobounds gapinfer, cp(800) cn(1200) dp(200) dn(100) ///
+    k(30) n(100) delta(.1) level(95)
+\end{verbatim}
+For uncertain $p\in[p_l,p_u]$, use midpoint $p_0$. Holding $q_P,q_N$ fixed changes pooled rate by at most $\delta(p_u-p_l)/2$. Expand the supplied $t$ band by this amount, clip to [0,1], and optimize at $p_0$. The objective is increasing in $D_P$ and decreasing in $D_N$; use corresponding band endpoints. This proves an outer region, generally not sharp when $p$ varies. At degenerate midpoint return [-1,1].
+\begin{verbatim}
+ecobounds gapproj, plo(.35) phi(.45) dpl(.15) dpu(.25) ///
+    dnl(.05) dnu(.1) tlo(.2) thi(.4) delta(.1)
+ecobounds gapbands, parameter(parameter) cluster(psu) ///
+    share(share) weight(psu_weight) delta(.1) level(95)
+matrix list r(bands)
+\end{verbatim}
+The latter requires unique numeric parameter-cluster pairs, all four parameter codes (1=p, 2=$D_P$, 3=$D_N$, 4=t), bounded shares and positive fixed weights. Weights normalize separately by parameter. Random domain denominators or transported predictions do not automatically satisfy this model.
+\section{Simulation and validation evidence}
+Phase 5 archived experiments include 78 DGP configurations, 238,650 distinct samples and 961,950 method evaluations. Failures are counted as noncoverage. The minimum observed set coverage for cluster Hoeffding was 99.92 percent versus 52.20 percent for cluster normal; these are descriptive extrema, not universal guarantees. See phase5/PROTOCOL.md, METHOD.md and results/simulation\_summary.csv.
+Phase 7C ter uses 60 configurations, 4,000 replicates each, four independent parameters, 20--400 equal-weight clusters, 12 observations per cluster, event probabilities .01--.95 and ICC 0, .2, .6. The beta-binomial DGP generates within-cluster dependence. Coverage is simultaneous across four parameters, not directly a simulated coverage rate for the projected vulnerability interval. The minimum Hoeffding coverage is 99.975 percent. Conservative widths are the trade-off. See phase7Cter/reference.py and coverage.csv.
+Native tests: 55 core, 16 inference, 12 extensions, 80 gap, 240 gapinfer, 240 gapproj and 120 gapbands scenarios. The last tests compare 1,920 band quantities with Python fixtures at $10^{-10}$ and 240 projection endpoints with the existing Stata projector at $10^{-8}$. They also test data preservation and invalid inputs. Subsequent historical tests add 91 application checks, 180 extreme numerical cases and 500 independent LP benchmark cases, for 1,534 cumulative technical scenarios. The first beta run passed 844 scenarios before an export error. Later runs encountered Stata file corruption (r(688)), reproduced independently using native save/use commands. The full beta regression is deferred; the system cause is unknown. No new native execution was performed for this documentation revision.
+\section{Empirical use and limitations}
+For South African IES and GHS applications, independent survey records cannot be linked household by household. Statistical transport requires untestable assumptions about joint distributions. A transported pooled event rate may be used for conditional sensitivity analysis, but not automatically as IID binomial counts or independent bounded cluster contributions. Survey weights are not trial counts. Keep identification uncertainty, sampling uncertainty, model uncertainty and Monte Carlo variation separate. No causal interpretation follows from a vulnerability contrast. The beta installation is confirmed; full beta regression and independent review remain outstanding.
+\section{References}
+Clopper, C. J. and E. S. Pearson (1934). The use of confidence or fiducial limits illustrated in the case of the binomial. Biometrika 26, 404--413. \url{https://doi.org/10.1093/biomet/26.4.404}.
+
+Hoeffding, W. (1963). Probability inequalities for sums of bounded random variables. JASA 58, 13--30. \url{https://doi.org/10.1080/01621459.1963.10500830}.
+
+Manski, C. F. (2003). Partial Identification of Probability Distributions. Springer. \url{https://doi.org/10.1007/b97478}.
+
+StataCorp. Stata Programming and Survey Data Reference Manuals. \url{https://www.stata.com/manuals/p.pdf}; \url{https://www.stata.com/manuals/svy.pdf}.
+\end{document}

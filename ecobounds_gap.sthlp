@@ -1,4 +1,5 @@
 {smcl}
+{pstd}Research beta 0.7.0-beta. Full beta regression deferred; see VALIDATION.md.
 {title:ecobounds gap -- two-group binary sensitivity}
 {p 4 4 2}{cmd:ecobounds gap, cp(}{it:#}{cmd:) cn(}{it:#}{cmd:) dp(}{it:#}{cmd:) dn(}{it:#}{cmd:) total(}{it:#}{cmd:) delta(}{it:#}{cmd:)}
 {p 4 4 2}cp and cn are positive clean masses; dp and dn are nonnegative dirty masses. total is the fixed fallback mass among clean households. delta in [0,1] bounds the absolute difference in fallback rates. The objective is the difference in total vulnerability rates (P minus N). Masses must use a common unit. This is a specialized two-group solver, not a general coupled LP or confidence interval.

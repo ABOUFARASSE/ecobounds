@@ -1,4 +1,5 @@
 {smcl}
+{pstd}Research beta 0.7.0-beta. Full beta regression deferred; see VALIDATION.md.
 {title:ecobounds gapinfer -- outer confidence region for two-group gap}
 {pstd}{cmd:ecobounds gapinfer, cp(#) cn(#) dp(#) dn(#) k(#) n(#) delta(#) [level(95)]}
 {pstd}Positive fixed clean masses cp, cn; nonnegative fixed dirty masses dp, dn. Fixed delta in [0,1]. k successes in n independent identically distributed Bernoulli observations of the pooled clean-group event rate. Counts must be integers. The population rate must refer to the same target as the masses. No survey weights, clustering, estimated masses, transport or model uncertainty are accounted for.

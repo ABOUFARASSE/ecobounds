@@ -1,8 +1,8 @@
 v 3
-d ecobounds: partial identification of policy incidence and vulnerability
-d Version 0.6.1-alpha; Stata 17 syntax target
+d ecobounds: partial identification for policy microsimulation
+d Version 0.7.0-beta; Stata 17 syntax target
 d Author: Badr Aboufarasse; ecomicro project
-d Research preview; public distribution pending license approval
+d Research beta; MIT license
 f ecobounds.ado
 f ecobounds.sthlp
 f ecobounds_bandinfer.ado
@@ -25,3 +25,4 @@ f ecobounds_infer.ado
 f ecobounds_infer.sthlp
 f ecobounds_popinfer.ado
 f ecobounds_popinfer.sthlp
+f LICENSE

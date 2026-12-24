@@ -1,4 +1,4 @@
-*! ecobounds_bandinfer 0.3.0-alpha 22dec2026
+*! ecobounds_bandinfer 0.7.0-beta 24dec2026
 program define ecobounds_bandinfer, rclass
     version 17.0
     syntax varlist(numeric min=2 max=2), ID(varname numeric) STATE(varname numeric) GROUP(varname numeric) WEIGHT(varname numeric) MARGINS(string) [ALLOWED(varname numeric) METHOD(string) MAXCELLS(integer 2000000) TOL(real 1e-8)]

@@ -1,9 +1,11 @@
 cff-version: 1.2.0
-message: "Please cite this software if you use it in your research."
-title: "ecobounds: Partial identification of policy incidence and vulnerability"
-version: 0.6.1-alpha
+message: "If you use this software, please cite this version."
+title: "ecobounds: Partial Identification for Policy Microsimulation"
 type: software
+version: 0.7.0-beta
 authors:
   - family-names: Aboufarasse
     given-names: Badr
-    orcid: https://orcid.org/0000-0001-8083-5427
+    orcid: "https://orcid.org/0000-0001-8083-5427"
+repository-code: "https://github.com/ABOUFARASSE/ecobounds"
+license: MIT

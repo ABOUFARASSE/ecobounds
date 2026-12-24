@@ -1,4 +1,5 @@
 {smcl}
+{pstd}Research beta 0.7.0-beta. Full beta regression deferred; see VALIDATION.md.
 {title:ecobounds infer -- exact input-band projection, fixed roster}
 {pstd}{cmd:ecobounds infer} {it:outcome [alternative]}, {cmd:id()} {cmd:state()} {cmd:group()} {cmd:weight()} {cmd:counts(filename)} [{cmd:allowed()} {cmd:level(95)} {cmd:method(auto)} {cmd:maxcells(2000000)} {cmd:tol(1e-8)}]
 {pstd}Also directly callable as {cmd:ecobounds_infer}. With two outcomes optimize first minus second on shared coupling.

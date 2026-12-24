@@ -1,8 +1,9 @@
 {smcl}
+{pstd}Research beta 0.7.0-beta. See assumptions and limitations below.
 {* 22dec2026}{...}
-{title:ecobounds -- finite-support environmental policy incidence bounds}
+{title:ecobounds -- partial identification for policy microsimulation}
 
-{pstd}Research prototype 0.6.0-alpha; 763 native Stata 18 MP reference scenarios passed. Not an estimator of demand parameters.
+{pstd}Research beta 0.7.0-beta; historical native tests on Stata 18 MP. Full beta regression deferred; see VALIDATION.md. Not an estimator of demand parameters.
 
 {title:Syntax}
 {pstd}{cmd:ecobounds buildinfo} reports the loaded dispatcher version.

@@ -1,4 +1,4 @@
-*! ecobounds_gap 0.6.1-alpha
+*! ecobounds_gap 0.7.0-beta 24dec2026
 program define ecobounds_gap, rclass
     version 17.0
     syntax , CP(real) CN(real) DP(real) DN(real) TOTAL(real) DELTA(real)

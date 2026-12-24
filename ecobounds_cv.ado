@@ -1,4 +1,4 @@
-*! ecobounds_cv 0.1.0-alpha 22dec2026
+*! ecobounds_cv 0.7.0-beta 24dec2026
 program define ecobounds_cv, rclass
     version 17.0
     syntax [if] [in], BUDGET(varname numeric) ALPHA(varname numeric) P0(varname numeric) PCLEAN(varname numeric) PDIRTY(varname numeric) CAP(varname numeric) GENerate(name)

@@ -1,11 +1,11 @@
-*! ecobounds 0.6.1-alpha 22dec2026 -- floating-point regression correction
+*! ecobounds 0.7.0-beta 24dec2026
 program define ecobounds, rclass
     version 17.0
     gettoken action 0 : 0, parse(" ,")
     if "`action'"=="buildinfo" {
-        return local build "0.6.1-alpha"
+        return local build "0.7.0-beta"
         return local features "solve compare check report infer popinfer clusterbands costbands bandinfer gap gapinfer gapproj gapbands"
-        di as result "ecobounds build 0.6.1-alpha -- phase 7C ter simultaneous bands"
+        di as result "ecobounds build 0.7.0-beta -- research beta -- policy microsimulation"
         exit
     }
     if "`action'"=="gapbands" {

@@ -1,4 +1,5 @@
 {smcl}
+{pstd}Research beta 0.7.0-beta. Full beta regression deferred; see VALIDATION.md.
 {title:ecobounds gapproj -- external simultaneous bands}
 {p 4 4 2}Syntax: {cmd:ecobounds gapproj, plo(#) phi(#) dpl(#) dpu(#) dnl(#) dnu(#) tlo(#) thi(#) delta(#)}
 {p 4 4 2}p is the share of clean households in group P among all clean households; dP and dN are dirty-main shares within groups. t is the aggregate dirty fallback event probability among clean households. All bounds must lie in [0,1]. delta is a fixed bound on the absolute difference in conditional event rates.

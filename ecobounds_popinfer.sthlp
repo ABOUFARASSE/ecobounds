@@ -1,4 +1,5 @@
 {smcl}
+{pstd}Research beta 0.7.0-beta. Full beta regression deferred; see VALIDATION.md.
 {title:ecobounds popinfer -- finite-type population confidence projection}
 {pstd}{cmd:ecobounds popinfer} {it:outcome [alternative]}, {cmd:type()} {cmd:group()} {cmd:state()} {cmd:typecount()} {cmd:statecount()} {cmd:ntotal(#)} {cmd:stotal(#)} [{cmd:allowed()} {cmd:level(95)} {cmd:maxcells(2000000)} {cmd:tol(1e-8)}]
 {pstd}Also directly callable as {cmd:ecobounds_popinfer}. Known finite type support incl. zero observed types, global numeric type ID, disjoint known group by type, explicit rectangular state grid per group. Known costs/support and two IID categorical samples drawn from same target population; state sample records joint group-state, NOT conditional counts. Dependence between samples allowed if each marginal count law is valid.
