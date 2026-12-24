@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "Please cite this software if you use it in your research."
+title: "ecobounds: Partial identification of policy incidence and vulnerability"
+version: 0.6.1-alpha
+type: software
+authors:
+  - family-names: Aboufarasse
+    given-names: Badr
+    orcid: https://orcid.org/0000-0001-8083-5427
