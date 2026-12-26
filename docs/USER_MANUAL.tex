@@ -1,98 +1,368 @@
-\documentclass[11pt]{article}
-\usepackage[margin=1in]{geometry}
-\usepackage{amsmath,amssymb,booktabs,longtable,hyperref}
-\hypersetup{hidelinks}
-\title{ecobounds: User and Methods Manual\\\large Version 0.7.0-beta}
-\author{Badr ABOUFARASSE\\ecomicro research project}
-\date{December 2026}
-\begin{document}\maketitle
-\begin{abstract}This manual documents finite-support partial identification of weighted policy incidence, uncertainty projection and a specialized two-group vulnerability contrast. The software is a research prototype, not a demand estimator or a general complex-survey inference procedure. Historical native Stata 18 MP tests passed for 1,534 cumulative technical scenarios; full beta regression is deferred.\end{abstract}
-\tableofcontents\newpage
-\section{Getting started}
-Extract the research archive. In Stata, change to its root, save any active data, then run:
-\begin{verbatim}
-net install ecobounds, from("/absolute/path/to/distribution") replace
-ecobounds buildinfo
-help ecobounds
-\end{verbatim}
-The beta installation has been confirmed. Stata 17 is the syntax target; native evidence is from Stata 18 MP. This manual accompanies the research beta.
-\section{Identification model}
-Let $h$ index households, $g$ disjoint groups, $s$ finite states, $w_h>0$ fixed weights and $c_{hs}$ finite costs. Let $A_h$ denote admissible states. Conditional coupling probabilities $z_{hs}$ obey
-\begin{align*}
-z_{hs}&\geq0,\quad \sum_s z_{hs}=1,\quad z_{hs}=0\ (s\notin A_h),\\
-L_{gs}&\leq \sum_{h\in g}w_h z_{hs}/W_g\leq U_{gs},\quad W_g=\sum_{h\in g}w_h.
-\end{align*}
-Minimize and maximize $\sum_{hs}w_h c_{hs}z_{hs}/\sum_h w_h$. The feasible polytope is compact; when nonempty the linear objective attains both endpoints and convex combinations attain all intermediate values. Thus bounds are sharp for fractional couplings under the stated model, not necessarily integer assignments. For policy comparison replace costs by $c^A-c^B$ on the same coupling. Subtracting separately optimized endpoints generally loses sharpness.
-\subsection{Binary algorithm and general LP}
-With two states, write $z_{h1}=x_h$ and $z_{h0}=1-x_h$. The objective is a constant plus weighted differences $w_h(c_{h1}-c_{h0})x_h$. Forced states fix some $x_h$. For a fixed feasible state-one mass, exchanging mass from a higher difference to a lower difference cannot increase the minimum. Sorting therefore solves the fractional allocation; with interval margins the optimum may occur inside the interval when differences change sign. Reverse the order for maximization. General finite-state problems use Mata LinearProgram. The dense coefficient-cell guard defaults to 2 million per group, not a process memory guarantee. Default tolerance is $10^{-8}$; witness checks use ten times tolerance. Numerical checks do not certify exact floating-point optimality.
-\section{Data contract and core commands}
-One row per household-state pair, numeric globally unique household ID, numeric group and state keys, positive constant household weight within ID. Explicit rectangular state grid within each group. Retain forbidden rows with allowed=0; missing costs only on forbidden rows. No silent case deletion. Margins file has exactly matching group-state keys and lower/upper fractions. Use [0,1] for unknown cells, or unrestricted for all cells. No overlapping margins or string keys.
-\begin{verbatim}
-ecobounds solve loss, id(hhid) state(state) group(cell) ///
-    weight(hhwt) allowed(allowed) margins("margins.dta") ///
-    saving("witness.dta") replace
-return list
-matrix list r(groups)
-ecobounds report using "witness.dta"
-\end{verbatim}
-The solve and compare commands return lower, upper, width, household count, total weight, residual and group matrix. Group columns are group, N\_hh, weight, lower, upper, width, engine, residual. Engine 1 is binary and 2 LP. Check uses a zero objective for feasibility. Report recomputes witness feasibility and means; it does not certify optimality of an edited file. The witness schema version is distinct from the software version.
-\section{Stylized welfare calculation}
-The separate command \texttt{ecobounds\_cv} assumes $u=x^{1-a}(q_c+q_d)^a$, composite price one, baseline budget $m$, energy price $p_0$, and clean capacity $K$. For unconstrained energy price $p$, expenditure is $E(p)=m(p/p_0)^a$ and compensated quantity $Q(p)=aE(p)/p$. If $p_c\ge p_d$, expenditure is $E(p_d)$. Otherwise, for $K\ge Q(p_c)$ it is $E(p_c)$; for $K\le Q(p_d)$ it is $E(p_d)-(p_d-p_c)K$; in between it is
-\[ (1-a)m(am/(p_0K))^{a/(1-a)}+p_cK.\]
-These regimes follow from cost minimization with identical service efficiency and a kink at capacity. CV is expenditure minus $m$; positive denotes loss. No estimated QUAIDS, causal effect, or infinite cost handling.
-\begin{verbatim}
-ecobounds_cv, budget(m) alpha(a) p0(p0) pclean(pc) ///
-    pdirty(pd) cap(cap) generate(cv)
-\end{verbatim}
-\section{Inference and method selection}
-Identification intervals condition on inputs. Confidence regions require a sampling model. For binomial counts $k,n$, use equal-tailed Clopper--Pearson bounds with tail $\gamma=\alpha/(2J)$ across $J$ cells: lower beta quantile $(k,n-k+1)$, upper beta quantile $(k+1,n-k)$, with endpoints zero and one for boundary counts. The union bound gives simultaneous coverage at least $1-\alpha$. On that event every true feasible coupling is in the projected region, so the entire identified interval is covered. This argument assumes valid marginal sampling laws and exact numerical evaluation. Dependence across cells is permitted.
-\begin{longtable}{p{.22\linewidth}p{.68\linewidth}}
-\toprule Command & Required setting and target\\\midrule
-infer & Fixed roster, known costs/support, IID conditional group counts in counts() file.\\
-popinfer & Known finite types, known costs/support, two IID categorical samples; unconditional group-state counts.\\
-clusterbands & Independent bounded cluster contributions, fixed weights; writes marginal bands.\\
-costbands & Independent bounded draws within each edge, known ex ante range; writes cost bands.\\
-bandinfer & Externally justified joint marginal and cost bands; fixed roster outer projection.\\
-gap & Fixed masses and pooled fallback mass; conditional two-group bounds.\\
-gapinfer & Fixed masses, IID binomial pooled event counts.\\
-gapproj & Externally justified simultaneous bands on four parameters.\\
-gapbands & Independent bounded cluster contributions, fixed weights, four parameters.\\\bottomrule
-\end{longtable}
-For independent bounded cluster shares $X_j\in[0,1]$ and fixed normalized weights $a_j$, Hoeffding yields radius $\sqrt{\log(2J/\alpha)\sum_j a_j^2/2}$, clipped to [0,1]. For independent cost draws with known common width $R$ and $n$ draws, the radius is $R\sqrt{\log(2J/\alpha)/(2n)}$. A sample range is not proof of a population bound. Binary complementary margins in clusterbands count as one event; singleton states are exact. Allocate error jointly across separately constructed cost and marginal bands. Nonnegative coupling masses justify minimizing lower costs and maximizing upper costs for an outer region. No automatic survey-design, fitted-model, or bootstrap coverage.
-\section{Two-group vulnerability}
-Let $c_P,c_N>0$ be clean masses, $d_P,d_N\ge0$ dirty masses, $C=c_P+c_N$, $p=c_P/C$, $t=T/C$ pooled fallback event rate. Define $D_g=d_g/(c_g+d_g)$. With $q_g$ conditional fallback event rates, $t=pq_P+(1-p)q_N$, $|q_P-q_N|\le\delta$. Put $x=pq_P$. Feasibility implies
-\begin{align*}
-a&=\max(0,t-(1-p),p[t-\delta(1-p)]),\\
-b&=\min(p,t,p[t+\delta(1-p)]).
-\end{align*}
-The contrast $D_P-D_N+(1-D_P)x/p-(1-D_N)(t-x)/(1-p)$ is nondecreasing in $x$, so evaluate at $a,b$. The implementation uses the numerically stable difference $h=q_P-q_N$, with $q_P=t+(1-p)h$ and $q_N=t-ph$. Its feasible interval is the intersection of $[-\delta,\delta]$, $[-t/(1-p),(1-t)/(1-p)]$ and $[(t-1)/p,t/p]$. This proves sharpness conditional on fixed inputs. The gapinfer command projects the binomial interval for $t$; extrema occur at endpoints and feasible piecewise-linear knots.
-\begin{verbatim}
-ecobounds gap, cp(800) cn(1200) dp(200) dn(100) ///
-    total(600) delta(.1)
-ecobounds gapinfer, cp(800) cn(1200) dp(200) dn(100) ///
-    k(30) n(100) delta(.1) level(95)
-\end{verbatim}
-For uncertain $p\in[p_l,p_u]$, use midpoint $p_0$. Holding $q_P,q_N$ fixed changes pooled rate by at most $\delta(p_u-p_l)/2$. Expand the supplied $t$ band by this amount, clip to [0,1], and optimize at $p_0$. The objective is increasing in $D_P$ and decreasing in $D_N$; use corresponding band endpoints. This proves an outer region, generally not sharp when $p$ varies. At degenerate midpoint return [-1,1].
-\begin{verbatim}
-ecobounds gapproj, plo(.35) phi(.45) dpl(.15) dpu(.25) ///
-    dnl(.05) dnu(.1) tlo(.2) thi(.4) delta(.1)
-ecobounds gapbands, parameter(parameter) cluster(psu) ///
-    share(share) weight(psu_weight) delta(.1) level(95)
-matrix list r(bands)
-\end{verbatim}
-The latter requires unique numeric parameter-cluster pairs, all four parameter codes (1=p, 2=$D_P$, 3=$D_N$, 4=t), bounded shares and positive fixed weights. Weights normalize separately by parameter. Random domain denominators or transported predictions do not automatically satisfy this model.
-\section{Simulation and validation evidence}
-Phase 5 archived experiments include 78 DGP configurations, 238,650 distinct samples and 961,950 method evaluations. Failures are counted as noncoverage. The minimum observed set coverage for cluster Hoeffding was 99.92 percent versus 52.20 percent for cluster normal; these are descriptive extrema, not universal guarantees. See phase5/PROTOCOL.md, METHOD.md and results/simulation\_summary.csv.
-Phase 7C ter uses 60 configurations, 4,000 replicates each, four independent parameters, 20--400 equal-weight clusters, 12 observations per cluster, event probabilities .01--.95 and ICC 0, .2, .6. The beta-binomial DGP generates within-cluster dependence. Coverage is simultaneous across four parameters, not directly a simulated coverage rate for the projected vulnerability interval. The minimum Hoeffding coverage is 99.975 percent. Conservative widths are the trade-off. See phase7Cter/reference.py and coverage.csv.
-Native tests: 55 core, 16 inference, 12 extensions, 80 gap, 240 gapinfer, 240 gapproj and 120 gapbands scenarios. The last tests compare 1,920 band quantities with Python fixtures at $10^{-10}$ and 240 projection endpoints with the existing Stata projector at $10^{-8}$. They also test data preservation and invalid inputs. Subsequent historical tests add 91 application checks, 180 extreme numerical cases and 500 independent LP benchmark cases, for 1,534 cumulative technical scenarios. The first beta run passed 844 scenarios before an export error. Later runs encountered Stata file corruption (r(688)), reproduced independently using native save/use commands. The full beta regression is deferred; the system cause is unknown. No new native execution was performed for this documentation revision.
-\section{Empirical use and limitations}
-For South African IES and GHS applications, independent survey records cannot be linked household by household. Statistical transport requires untestable assumptions about joint distributions. A transported pooled event rate may be used for conditional sensitivity analysis, but not automatically as IID binomial counts or independent bounded cluster contributions. Survey weights are not trial counts. Keep identification uncertainty, sampling uncertainty, model uncertainty and Monte Carlo variation separate. No causal interpretation follows from a vulnerability contrast. The beta installation is confirmed; full beta regression and independent review remain outstanding.
-\section{References}
-Clopper, C. J. and E. S. Pearson (1934). The use of confidence or fiducial limits illustrated in the case of the binomial. Biometrika 26, 404--413. \url{https://doi.org/10.1093/biomet/26.4.404}.
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\newenvironment{Shaded}{}{}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{\textbf{#1}}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
 
-Hoeffding, W. (1963). Probability inequalities for sums of bounded random variables. JASA 58, 13--30. \url{https://doi.org/10.1080/01621459.1963.10500830}.
+\author{}
+\date{}
 
-Manski, C. F. (2003). Partial Identification of Probability Distributions. Springer. \url{https://doi.org/10.1007/b97478}.
+\begin{document}
 
-StataCorp. Stata Programming and Survey Data Reference Manuals. \url{https://www.stata.com/manuals/p.pdf}; \url{https://www.stata.com/manuals/svy.pdf}.
+\section{ECOBOUNDS 0.7.1 --- User
+manual}\label{ecobounds-0.7.1-user-manual}
+
+Badr Aboufarasse, PhD \textbar{} Prepared 26 December 2026 \textbar{}
+MIT
+
+\subsection{1. Getting started}\label{getting-started}
+
+ECOBOUNDS computes lower and upper identification bounds when household
+outcomes under each feasible state are known but the joint distribution
+of households and states is only partially observed. This is a
+finite-state probability model, not an automatic causal estimator.
+
+\subsubsection{Installation from the release
+archive}\label{installation-from-the-release-archive}
+
+Requires Stata 17 or later. Native validation of version 0.7.1 passed on
+Stata 17 IC for Windows. No external Stata packages are needed. Extract
+the archive, and point Stata at the folder containing ecobounds.pkg.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{net install ecobounds, from(}\StringTok{"C:/path/to/ECOBOUNDS\_0.7.1"}\NormalTok{) }\KeywordTok{replace}
+\NormalTok{which ecobounds}
+\NormalTok{ecobounds buildinfo}
+\KeywordTok{help}\NormalTok{ ecobounds}
+\end{Highlighting}
+\end{Shaded}
+
+The build must be 0.7.1. This distribution is not an SSC listing;
+consult the repository for release and installation information. Do not
+confuse an earlier installed version with this one.
+
+\subsubsection{A first reproducible
+demonstration}\label{a-first-reproducible-demonstration}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{ecobounds gap, cp(600) cn(400) }\DecValTok{dp}\NormalTok{(200) dn(50) }\KeywordTok{total}\NormalTok{(150) delta(.1)}
+\FunctionTok{return} \OtherTok{list}
+\end{Highlighting}
+\end{Shaded}
+
+Expected lower = 0.0347222222 and upper = 0.2013888889, or 3.47 to 20.14
+percentage points. These are identification bounds conditional on the
+supplied counts, masses and delta, not confidence limits.
+
+\subsubsection{Help and reproducibility}\label{help-and-reproducibility}
+
+Read help ecobounds and the command-specific help. Run
+examples/quickstart.do and examples/example.do in a fresh session; they
+clear the current dataset. The archive contains the full help,
+documentation, license and software citation.
+
+\subsection{2. Identification model and input
+contract}\label{identification-model-and-input-contract}
+
+For household i in group g, define normalized weights w(i), feasible
+states s, outcome c(i,s), and latent conditional probabilities p(i,s).
+Within each group, weights are positive and sum to one. The state
+probabilities are nonnegative, sum to one within each household, and are
+zero on forbidden states.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{L(g) = min\_p sum\_i }\FunctionTok{w}\NormalTok{(i) sum\_s }\KeywordTok{p}\NormalTok{(i,}\FunctionTok{s}\NormalTok{) c(i,}\FunctionTok{s}\NormalTok{)}
+\NormalTok{U(g) = max\_p sum\_i }\FunctionTok{w}\NormalTok{(i) sum\_s }\KeywordTok{p}\NormalTok{(i,}\FunctionTok{s}\NormalTok{) c(i,}\FunctionTok{s}\NormalTok{)}
+\NormalTok{subject to: lo(g,}\FunctionTok{s}\NormalTok{) \textless{}= sum\_i }\FunctionTok{w}\NormalTok{(i)}\KeywordTok{p}\NormalTok{(i,}\FunctionTok{s}\NormalTok{) \textless{}= hi(g,}\FunctionTok{s}\NormalTok{)}
+\NormalTok{            sum\_s }\KeywordTok{p}\NormalTok{(i,}\FunctionTok{s}\NormalTok{) = 1; }\KeywordTok{p}\NormalTok{(i,}\FunctionTok{s}\NormalTok{) \textgreater{}= 0}
+            \KeywordTok{p}\NormalTok{(i,}\FunctionTok{s}\NormalTok{) = 0 }\KeywordTok{on}\NormalTok{ forbidden states}
+\end{Highlighting}
+\end{Shaded}
+
+The overall bounds weight the group bounds by observed household mass.
+With two policies, compare optimizes the outcome difference using one
+common latent allocation; subtracting unrelated endpoint estimates need
+not deliver sharp contrast bounds. These extrema are sharp for the
+specified probability coupling, not necessarily for indivisible
+deterministic assignments.
+
+\subsubsection{Long data: one row per
+household-state}\label{long-data-one-row-per-household-state}
+
+Numeric ID, group and state keys; ID globally identifies a household,
+and ID-state pairs are unique. Each group has a rectangular state grid,
+with the same states for each household in that group. Group and
+positive household weight stay constant within ID. Allowed is binary;
+retain forbidden rows. Cost must be finite for allowed states.
+
+\subsubsection{Margin file}\label{margin-file}
+
+Exactly one row per group-state using the same numeric keys, with lower
+and upper in {[}0,1{]}. Use {[}0,1{]} for unknown cells, or explicitly
+specify unrestricted. Margins are conditional within disjoint groups
+using normalized household weights. Overlapping margins are not
+supported. No observations are silently dropped.
+
+\subsubsection{Numerical engines}\label{numerical-engines}
+
+Auto selects the specialized binary engine for two-state groups and Mata
+LinearProgram otherwise. Explicit method(lp) uses the reduced binary LP
+for two states. Multistate LP retries equivalent mass and
+reference-state formulations when needed. A successful solution must
+satisfy the original witness feasibility conditions. The default
+tolerance is 1e-8; witness checks use 10 times this tolerance. The
+maxcells(2000000) guard limits dense coefficient cells per group, not
+total memory.
+
+\subsection{3. Core commands and working
+example}\label{core-commands-and-working-example}
+
+\subsubsection{Unrestricted bounds with two
+households}\label{unrestricted-bounds-with-two-households}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\KeywordTok{clear}
+\KeywordTok{set} \KeywordTok{obs}\NormalTok{ 4}
+\KeywordTok{gen} \KeywordTok{long}\NormalTok{ hhid=}\FunctionTok{ceil}\NormalTok{(}\DataTypeTok{\_n}\NormalTok{/2)}
+\KeywordTok{gen} \KeywordTok{byte}\NormalTok{ state=}\FunctionTok{mod}\NormalTok{(}\DataTypeTok{\_n}\NormalTok{{-}1,2)}
+\KeywordTok{gen} \KeywordTok{byte}\NormalTok{ grp=1}
+\KeywordTok{gen} \KeywordTok{double}\NormalTok{ wt=1}
+\KeywordTok{gen} \KeywordTok{double}\NormalTok{ loss=10*hhid*(1+2*state)}
+\NormalTok{ecobounds solve loss, id(hhid) }\FunctionTok{group}\NormalTok{(grp) state(state) }\CommentTok{///}
+    \KeywordTok{weight}\NormalTok{(wt) unrestricted}
+\FunctionTok{return} \OtherTok{list}
+\end{Highlighting}
+\end{Shaded}
+
+Expected bounds 15 and 45. For a common-state policy contrast, create
+alt=loss/2 and use ecobounds compare loss alt with the same options:
+expected 7.5 and 22.5.
+
+\subsubsection{Constrained bounds and
+witnesses}\label{constrained-bounds-and-witnesses}
+
+The supplied examples/example.do constructs the same four rows with
+allowed=1, imposes state shares of 0.5 each, and saves an endpoint
+witness. Expected bounds: 25 and 35. A witness file is a transparent
+endpoint allocation, not an observation of latent truth.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{ecobounds solve loss, id(hhid) }\FunctionTok{group}\NormalTok{(grp) state(state) }\CommentTok{///}
+    \KeywordTok{weight}\NormalTok{(wt) allowed(allowed) margins(}\StringTok{"margins.dta"}\NormalTok{) }\CommentTok{///}
+    \KeywordTok{saving}\NormalTok{(}\StringTok{"witness.dta"}\NormalTok{) }\KeywordTok{replace}
+\NormalTok{ecobounds }\KeywordTok{report} \KeywordTok{using} \StringTok{"witness.dta"}
+\end{Highlighting}
+\end{Shaded}
+
+Illustrative filenames above assume a prepared margin file. The command
+check uses a zero objective to check data and feasibility. It does not
+report welfare endpoints. report verifies stored mass, probabilities,
+grid and common margins but does not certify authenticity or optimality
+of edited files.
+
+\subsubsection{Interpreting returned
+results}\label{interpreting-returned-results}
+
+solve and compare return r(lower), r(upper), r(width), r(N\_hh),
+r(weight), r(residual), r(groups), r(status), and r(method). r(groups)
+columns: group, N\_hh, weight, lower, upper, width, engine (1=binary,
+2=LP), residual. Commands preserve the input data where documented. A
+nonzero return code is a failure, not a valid interval.
+
+\subsection{4. Inference and
+uncertainty}\label{inference-and-uncertainty}
+
+\subsubsection{Fixed roster: infer}\label{fixed-roster-infer}
+
+Known costs, support and weights; counts are IID categorical
+observations conditional on group. counts() contains the complete
+numeric group-state grid with integer k and n, n fixed in group and
+sum(k)=n.~Clopper-Pearson bands with Bonferroni error allocation across
+cells are projected through the allocation model. Coverage concerns the
+entire conditional identified set under these assumptions. Not general
+complex-survey inference.
+
+\subsubsection{Finite-type population:
+popinfer}\label{finite-type-population-popinfer}
+
+A known finite roster of types with known costs/support, two aligned IID
+categorical samples (type and unconditional group-state), and externally
+verified sample sizes. Both sets of counts include zeros. Marginal count
+laws must be valid; dependence between the samples is allowed.
+Simultaneous CP bands define a joint-mass polytope. This differs from a
+conditional fixed-roster model.
+
+\subsubsection{clusterbands and
+costbands}\label{clusterbands-and-costbands}
+
+clusterbands uses independent bounded cluster share vectors with fixed
+weights and full state grids. costbands uses independent cost draws
+within each edge, common expected cost and a known ex ante finite range
+width. Both construct simultaneous Hoeffding bands with Bonferroni
+allocation. An observed cost range does not establish a population
+bound.
+
+\subsubsection{bandinfer}\label{bandinfer}
+
+For a fixed roster, project externally supplied jointly valid state
+margins and simultaneous cost bands. Nonnegative allocations imply the
+lower-cost optimization cannot exceed the true lower endpoint, and the
+upper-cost optimization cannot fall below the true upper endpoint. The
+analyst must guarantee simultaneous input coverage, for example by
+allocating total error alpha across margin and cost families. Dependence
+between families is allowed.
+
+\subsubsection{What coverage does not
+mean}\label{what-coverage-does-not-mean}
+
+None of these methods automatically handles estimated demand parameters,
+arbitrary survey design, clustered observations without the stated
+independence, unknown support, or transportability. They are
+conservative outer confidence projections when the input assumptions
+hold. See the exact syntax in help ecobounds\_infer, help
+ecobounds\_popinfer, help ecobounds\_clusterbands, help
+ecobounds\_costbands and help ecobounds\_bandinfer.
+
+\subsection{5. Vulnerability, welfare and
+validation}\label{vulnerability-welfare-and-validation}
+
+\subsubsection{Two-group gap family}\label{two-group-gap-family}
+
+gap uses clean masses cp, cn, dirty masses dp, dn and total fallback
+mass among clean households. With rates qP and qN,
+cp\emph{qP+cn}qN=total, both rates are in {[}0,1{]}, and
+\textbar qP-qN\textbar\textless=delta. The objective is
+(dp+cp\emph{qP)/(cp+dp) minus (dn+cn}qN)/(cn+dn). The endpoint rates are
+returned as witnesses.
+
+gapinfer projects an exact binomial confidence interval for pooled
+fallback under fixed known masses and IID Bernoulli counts. gapproj
+projects externally supplied simultaneous bands for clean-group share,
+dirty-main shares and fallback rate; it is conservative for uncertain
+clean share. gapbands builds independent bounded cluster bands with
+fixed weights, and then projects them. No generic survey ratio
+inference.
+
+\subsubsection{Stylized compensating variation:
+ecobounds\_cv}\label{stylized-compensating-variation-ecobounds_cv}
+
+Cobb-Douglas utility x\^{}(1-alpha)*(qclean+qdirty)\^{}alpha,
+composite-good price one, baseline energy price p0, cleaner post-policy
+fuel capacity cap and dirty fuel unbounded. Both fuels provide identical
+energy services per unit. The command returns post-policy expenditure
+required to attain baseline utility less baseline budget; positive loss,
+negative gain. It is not a fitted demand model.
+
+\subsubsection{Evidence and release
+gate}\label{evidence-and-release-gate}
+
+On Windows/Stata 17 IC, 0.7.1 passed 19/19 blocks (including preflight),
+120/120 core cases, 55/55 H01 fixtures, and isolated installation with
+22/22 ado/help paths. Counts overlap. Twelve initial LP failures were
+certified by Mode 1; direct Mode 2 matched four independent reference
+endpoints in scenario 18. No SSC publication, peer review or other OS
+certification is claimed.
+
+\subsubsection{References and citation}\label{references-and-citation}
+
+Manski (2003), Partial Identification of Probability Distributions,
+https://doi.org/10.1007/b97478. Imbens and Manski (2004), Econometrica,
+https://doi.org/10.1111/j.1468-0262.2004.00555.x. Clopper and Pearson
+(1934), Biometrika, https://doi.org/10.1093/biomet/26.4.404. Hoeffding
+(1963), JASA, https://doi.org/10.1080/01621459.1963.10500830. StataCorp,
+Mata LinearProgram, https://www.stata.com/manuals/m-5linearprogram.pdf.
+
+Cite: Aboufarasse, Badr (2026), ECOBOUNDS: Partial Identification for
+Policy Microsimulation, version 0.7.1,
+https://github.com/ABOUFARASSE/ecobounds. MIT license.
+
 \end{document}

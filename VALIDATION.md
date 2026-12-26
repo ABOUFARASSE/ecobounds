@@ -1,7 +1,25 @@
-# Validation status — 0.7.0-beta (24 December 2026)
+# Validation record — ECOBOUNDS 0.7.1
 
-- Historical predecessor evidence: 1,534 cumulative native technical scenarios (including 500 independent LP benchmark cases), not a single beta run; 1,515 empirical configurations and 202 projections in the separate IES/GHS application.
-- Beta installation: all 11 ado and 11 help files found; build identifier confirmed. First beta run passed 844 scenarios before an export failed with r(603); output directory creation was added. Subsequent runs encountered r(688) at different fixtures (40, 21, 6). The last log confirms the new StataTemp directory and five completed fixtures.
-- User then reproduced r(688) using only native Stata save/use on synthetic data. This establishes that ecobounds is not necessary to reproduce the error; the exact system cause remains unknown.
-- Full beta regression is deferred by author decision. No new native execution in phase 8D. Stata 17 syntax target, native evidence Stata 18 MP only. No direct competitor execution or peer review. No DOI or SSC listing.
-- Algorithms unchanged in phase 8D. Documentation and distribution metadata only. Historical logs retained in the private research archive; public bundle excludes personal filesystem logs and raw survey data.
+26 December 2026. **Final build 0.7.1 passed the native suite, isolated installation and direct reference-state retry diagnostic.** The 0.7.1 computational implementation is byte-identical to 0.7.1-rc3 except for the version header, build label/message and witness software-version metadata. The witness schema and legacy marker are unchanged.
+
+## Native Stata evidence (0.7.1, 26 December 2026)
+| Check | Result |
+|---|---|
+| Full suite | 19/19 blocks PASS (including preflight) |
+| CORE | 120/120 scenarios PASS |
+| H01 historical references | 55/55 fixtures PASS |
+| H02-H11 | All PASS |
+| IO, INTEGRITY, WITNESS, STRESS, LPREG, LPMULTI | All PASS |
+| Isolated install | 22/22 ado/help paths; correct 0.7.1 build; gap smoke PASS |
+| Normalized-mass retry | 12 uncertified initial LP solutions followed by 12 Mode 1 certificates in LPMULTI |
+| Reference-state retry (Mode 2) | Direct test, four endpoints against independent scenario 18 references, PASS |
+Environment: Stata 17 IC for Windows. These counts overlap; do not sum them into a total. Source logs were supplied by the author; they identify the build and paths, but are not a cryptographic attestation of the executed code. No unhandled terminal return code was observed. Deliberately invalid inputs were rejected as expected.
+
+## Independent checks
+Prior RC3 checks covered equivalent LP formulations and independent finite-state references. RC1 and RC2 had failures resolved by equivalent reduced-binary and multistate LP formulations respectively. The final 0.7.1 direct mode-2 diagnostic extracted the exact 103-line function from its source and checked four endpoints to tolerance 1e-6 * max(1, abs(reference)). This validates that scenario, not automatic dispatcher activation in all settings. Direct third-party Stata-package comparison, peer review, peak-memory profiling and native testing on other editions/operating systems are not claimed. A historical unrelated Stata I/O issue was reproducible using native save/use alone; the RC3 I/O tests passed.
+
+## Interpretation
+Bounds are sharp for the stated feasible probability coupling with fixed admissible states, margins and costs, up to numerical tolerances. They are not generally sharp for indivisible deterministic assignments. Confidence projections are only valid under the assumptions documented in each command. Witness reports check feasibility/consistency, not optimality or authenticity of edited files. Nonzero solver returns are not results. No general causal or survey-design guarantee.
+
+## Availability
+The public archive includes no raw survey microdata or author machine logs. Native validation evidence and regression fixtures remain in a separate author-only archive. No SSC acceptance or listing is claimed.

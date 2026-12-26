@@ -1,2 +1,3 @@
 # Examples
-quickstart.do uses synthetic fixed masses. The IES/GHS archive contains the previously validated application, aggregate references and code; no raw survey microdata. Its full runner requires separately obtained harmonized data and prior transport estimates. The application was validated on the predecessor, not rerun on this beta. See its README and PHASE_APPLICATION.md.
+
+quickstart.do and example.do use synthetic data; run in a fresh Stata session, since they clear data. The separate historical IES/GHS application, if obtained from the repository, requires independently acquired harmonized data and transport estimates. It was validated on the predecessor, not rerun in full on 0.7.1.

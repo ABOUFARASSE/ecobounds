@@ -1,7 +1,7 @@
-## ecobounds 0.7.0-beta — research prerelease
+# ECOBOUNDS 0.7.1 — validated release
 
-Weighted finite-state identification bounds, policy comparisons, uncertainty projection and two-group vulnerability contrasts in Stata. Includes 11 ado and 11 help files, manual, synthetic quickstart and aggregate IES/GHS application. MIT license.
+Weighted finite-state identification bounds, policy comparisons, vulnerability analysis and assumption-specific uncertainty projection. Eleven Stata ado programs and help files, synthetic examples, methods and a user manual. MIT.
 
-Historical validation: 1,534 cumulative technical scenarios, including 500 LP benchmarks, and 1,515 empirical configurations. Beta installation confirmed; full beta regression deferred after native Stata I/O errors reproducible without ecobounds. Stata 17 syntax target; native evidence from Stata 18 MP. Not peer reviewed. No DOI or SSC listing yet.
+Native author-supplied evidence: Stata 17 IC on Windows; 19/19 blocks, 120/120 CORE cases, 55/55 historical H01 fixtures, 22/22 installed ado/help paths, direct Mode 2 four-endpoint diagnostic PASS. Initial LP non-certification in 12 runs was resolved by Mode 1. Counts overlap. Computational code unchanged from the tested 0.7.1 distribution.
 
-No raw survey data or private logs included. See VALIDATION.md.
+No claim of SSC listing, peer review, or certification on other OS. See VALIDATION.md. No raw survey microdata or private machine logs in this distribution.

@@ -2,7 +2,8 @@ cff-version: 1.2.0
 message: "If you use this software, please cite this version."
 title: "ecobounds: Partial Identification for Policy Microsimulation"
 type: software
-version: 0.7.0-beta
+version: 0.7.1
+date-released: 2026-12-26
 authors:
   - family-names: Aboufarasse
     given-names: Badr

@@ -1,11 +1,11 @@
-*! ecobounds 0.7.0-beta 24dec2026
+*! ecobounds 0.7.1 26dec2026
 program define ecobounds, rclass
     version 17.0
     gettoken action 0 : 0, parse(" ,")
     if "`action'"=="buildinfo" {
-        return local build "0.7.0-beta"
+        return local build "0.7.1"
         return local features "solve compare check report infer popinfer clusterbands costbands bandinfer gap gapinfer gapproj gapbands"
-        di as result "ecobounds build 0.7.0-beta -- research beta -- policy microsimulation"
+        di as result "ecobounds build 0.7.1 -- policy microsimulation"
         exit
     }
     if "`action'"=="gapbands" {
@@ -172,7 +172,10 @@ program define ecobounds, rclass
         gen double ecb_mass_lower=ecb_weight*ecb_p_lower
         gen double ecb_mass_upper=ecb_weight*ecb_p_upper
         label var ecb_cost "Outcome optimized: compare = first minus second"
+        // Keep the legacy compatibility marker for older readers.
         char _dta[ecobounds_version] "0.1.0-alpha"
+        char _dta[ecobounds_schema] "1"
+        char _dta[ecobounds_software_version] "0.7.1"
         char _dta[ecobounds_tol] "`tol'"
         char _dta[ecobounds_action] "`action'"
         char _dta[ecobounds_outcomes] "`varlist'"
@@ -202,21 +205,34 @@ program define _ecobounds_report, rclass
     preserve
     quietly use `"`using'"', clear
     local ver : char _dta[ecobounds_version]
-    if "`ver'"!="0.1.0-alpha" {
+    local schema : char _dta[ecobounds_schema]
+    local software : char _dta[ecobounds_software_version]
+    if "`ver'"!="0.1.0-alpha" | !inlist("`schema'","","1") | ("`schema'"=="1" & "`software'"=="") {
         di as err "not a compatible ecobounds witness file"
         exit 459
     }
     local tol : char _dta[ecobounds_tol]
     if missing(real("`tol'")) | real("`tol'")<=0 | real("`tol'")>1e-5 exit 459
     local eps = 10*real("`tol'")
+    if _N==0 exit 2000
+    confirm numeric variable ecb_id ecb_state ecb_group ecb_weight ecb_cost ecb_allowed ecb_marglo ecb_marghi ecb_p_lower ecb_p_upper ecb_mass_lower ecb_mass_upper
     isid ecb_id ecb_state
-    assert !missing(ecb_id,ecb_state,ecb_group,ecb_weight,ecb_cost,ecb_allowed,ecb_marglo,ecb_marghi,ecb_p_lower,ecb_p_upper)
+    assert !missing(ecb_id,ecb_state,ecb_group,ecb_weight,ecb_cost,ecb_allowed,ecb_marglo,ecb_marghi,ecb_p_lower,ecb_p_upper,ecb_mass_lower,ecb_mass_upper)
     assert ecb_weight>0 & inlist(ecb_allowed,0,1)
     assert ecb_marglo>=0 & ecb_marghi<=1 & ecb_marglo<=ecb_marghi
+    bysort ecb_group ecb_state: assert ecb_marglo==ecb_marglo[1] & ecb_marghi==ecb_marghi[1]
+    tempvar state_tag state_count row_count
+    egen byte `state_tag'=tag(ecb_group ecb_state)
+    bysort ecb_group: egen long `state_count'=total(`state_tag')
     bysort ecb_id (ecb_state): assert ecb_group==ecb_group[1] & ecb_weight==ecb_weight[1]
+    by ecb_id: gen long `row_count'=_N
+    assert `row_count'==`state_count'
     tempvar a b w tag pl pu
     foreach j in lower upper {
         assert ecb_p_`j'>=-`eps' & ecb_p_`j'<=ecb_allowed+`eps'
+        // Normalize to probabilities to avoid absolute weight scaling.
+        assert !missing(ecb_mass_`j'/ecb_weight)
+        assert abs(ecb_mass_`j'/ecb_weight-ecb_p_`j')<=`eps'
         by ecb_id: egen double `pl'=total(ecb_p_`j')
         assert abs(`pl'-1)<=`eps'
         drop `pl'
@@ -224,18 +240,20 @@ program define _ecobounds_report, rclass
     egen byte `tag'=tag(ecb_id)
     gen double `w'=ecb_weight*`tag'
     bysort ecb_group: egen double `pu'=total(`w')
+    assert !missing(`pu') & `pu'>0
     foreach j in lower upper {
-        gen double `a'=ecb_weight*ecb_p_`j'/`pu'
+        gen double `a'=(ecb_weight/`pu')*ecb_p_`j'
+        assert !missing(`a')
         bysort ecb_group ecb_state: egen double `pl'=total(`a')
         assert `pl'>=ecb_marglo-`eps' & `pl'<=ecb_marghi+`eps'
         drop `a' `pl'
     }
-    gen double `a'=ecb_weight*ecb_p_lower*ecb_cost
-    gen double `b'=ecb_weight*ecb_p_upper*ecb_cost
+    gen double `a'=(ecb_weight/`pu')*ecb_p_lower*ecb_cost
+    gen double `b'=(ecb_weight/`pu')*ecb_p_upper*ecb_cost
+    assert !missing(`a',`b')
     collapse (sum) `a' `b' `w' `tag', by(ecb_group)
     rename (`a' `b' `w' `tag') (lower upper weight N_hh)
-    replace lower=lower/weight
-    replace upper=upper/weight
+    assert !missing(lower,upper,weight) & weight>0
     assert lower<=upper+`eps'*max(1,abs(lower),abs(upper))
     gen double width=upper-lower
     list ecb_group N_hh weight lower upper width, noobs
@@ -295,6 +313,178 @@ real matrix _ecb_binary(real matrix C, real matrix A, real colvector w,
     return(P)
 }
 
+// Exact presolve for binary LP: eliminate forced rows and p(first)=1-p(second).
+// The remaining nontrivial problem is solved with Mata LinearProgram, NOT _ecb_binary.
+real colvector _ecb_lp_binary_reduced(real matrix C, real matrix A, real colvector w,
+    real rowvector lo, real rowvector hi, real scalar tol, real scalar g, string scalar sense)
+{
+    class LinearProgram scalar lp
+    real colvector fixed, free, x, p, q, wf, d
+    real scalar m0, cap, low, high, L, U, k, scale, v
+    real rowvector obj
+    fixed=(A[,1]:==0)
+    free=(A[,1]:==1):&(A[,2]:==1)
+    x=selectindex(free)
+    k=rows(x)
+    if (k==0) return(vec((1:-fixed,fixed)'))
+    m0=quadcross(w,fixed)
+    cap=sum(w[x])
+    low=max((0,lo[2]-m0,1-hi[1]-m0))
+    high=min((cap,hi[2]-m0,1-lo[1]-m0))
+    if (low>high+tol) _ecb_fail("incompatible binary LP margins/support",g,498)
+    // Only reconcile floating-point boundary differences within the existing tolerance.
+    if (low>high) low=high
+    L=max((0,min((1,low/cap))))
+    U=max((0,min((1,high/cap))))
+    wf=w[x]:/cap
+    p=fixed
+    scale=max((1,max(abs(C))))
+    d=C[x,2]:/scale-C[x,1]:/scale
+    // A one-variable feasible interval or a fully fixed total at either endpoint
+    // needs no numerical optimization. This is exact LP presolve.
+    if (k==1) {
+        if ((sense=="min" & d[1]<0) | (sense=="max" & d[1]>0)) p[x]=U
+        else p[x]=L
+        return(vec((1:-p,p)'))
+    }
+    if (U==0 | L==1) {
+        p[x]=J(k,1,L)
+        return(vec((1:-p,p)'))
+    }
+    obj=(wf:*d)'
+    lp=LinearProgram()
+    lp.setCoefficients(obj)
+    lp.setMaxOrMin(sense)
+    if (L==U | lo[1]==hi[1] | lo[2]==hi[2]) {
+        lp.setEquality(wf',J(1,1,L+(U-L)/2))
+    }
+    else {
+        // Complementary state constraints become a single interval.
+        if (L>0 & U<1) lp.setInequality((-wf' \ wf'),(-L \ U))
+        else if (L>0) lp.setInequality(-wf',J(1,1,-L))
+        else if (U<1) lp.setInequality(wf',J(1,1,U))
+    }
+    lp.setBounds(J(1,k,0),J(1,k,1))
+    lp.setTol(tol)
+    v=lp.optimize()
+    if (missing(v) | lp.converged()!=1) {
+        errprintf("Mata reduced binary LP (%s): %s\n",sense,lp.errortext())
+        _ecb_fail("reduced binary LP did not certify convergence",g,498)
+    }
+    q=lp.parameters()'
+    if (rows(q)!=k | hasmissing(q)) _ecb_fail("invalid reduced binary LP witness",g,498)
+    p[x]=q
+    return(vec((1:-p,p)'))
+}
+
+// Equivalent alternative formulations for a nonbinary LP after numerical failure.
+// mode 1: nonnegative normalized joint masses, eliminate forced rows.
+// mode 2: conditional probabilities with one reference state eliminated per row.
+// No tolerance relaxation, no alternate allocation algorithm. Empty vector = no certificate.
+real colvector _ecb_lp_retry(real matrix C, real matrix A, real colvector w,
+    real rowvector lo, real rowvector hi, real scalar tol, real scalar maxcells,
+    real scalar g, string scalar sense, real scalar mode)
+{
+    class LinearProgram scalar lp
+    real matrix B, mask, E, I, Q
+    real colvector ref, free, ax, ix, hh, ss, be, bi, q, p
+    real rowvector m0, l, u, obj, row, margin
+    real scalar n,s,k,i,j,z,cap,scale,v,res,nf,all_exact
+    n=rows(C); s=cols(C)
+    B=J(n,s,0); mask=A; ref=J(n,1,.)
+    free=selectindex(rowsum(A):>1); nf=rows(free)
+    if (nf==0) return(vec(A'))
+    cap=sum(w[free])
+    if (missing(cap) | cap<=0) return(J(0,1,.))
+    for (i=1;i<=n;i++) {
+        ax=selectindex(A[i,.]')
+        if (rows(ax)==0) return(J(0,1,.))
+        ref[i]=ax[1]
+        if (rows(ax)==1 | mode==2) {
+            B[i,ref[i]]=1
+            mask[i,ref[i]]=0
+        }
+    }
+    ix=selectindex(vec(mask'):==1); k=rows(ix)
+    if (k==0) return(J(0,1,.))
+    hh=floor((ix:-1):/s):+1; ss=mod(ix:-1,s):+1
+    // Margin change per unit of free probability / mass, scaled by free mass.
+    m0=w'*B
+    l=(lo-m0):/cap; u=(hi-m0):/cap
+    obj=J(1,k,0)
+    scale=max((1,max(abs(C))))
+    for (z=1;z<=k;z++) {
+        i=hh[z]; j=ss[z]
+        if (mode==1) {
+            obj[z]=C[i,j]/scale
+        }
+        else {
+            obj[z]=(w[i]/cap)*(C[i,j]/scale-C[i,ref[i]]/scale)
+        }
+    }
+    E=J(0,k,0); be=J(0,1,0); I=J(0,k,0); bi=J(0,1,0)
+    for (z=1;z<=nf;z++) {
+        i=free[z]; row=(hh:==i)'
+        if (mode==1) {
+            E=E \ row; be=be \ (w[i]/cap)
+        }
+        else {
+            I=I \ row; bi=bi \ 1
+        }
+    }
+    all_exact=(sum(lo:==hi)==s)
+    for (j=1;j<=s;j++) {
+        if (mode==1) row=(ss:==j)'
+        else row=(((ss:==j)-(ref[hh]:==j)):*(w[hh]:/cap))'
+        if (max(abs(row))==0) {
+            if (m0[j]<lo[j]-tol | m0[j]>hi[j]+tol) return(J(0,1,.))
+            continue
+        }
+        if (lo[j]==hi[j]) {
+            if (all_exact & j==s) continue
+            E=E \ row; be=be \ l[j]
+        }
+        else {
+            if (lo[j]>0) {
+                I=I \ (-row); bi=bi \ (-l[j])
+            }
+            if (hi[j]<1) {
+                I=I \ row; bi=bi \ u[j]
+            }
+        }
+    }
+    if ((rows(E)+rows(I))*k>maxcells) return(J(0,1,.))
+    lp=LinearProgram()
+    lp.setCoefficients(obj)
+    lp.setMaxOrMin(sense)
+    if (rows(E)>0) lp.setEquality(E,be)
+    if (rows(I)>0) lp.setInequality(I,bi)
+    // Upper bounds are logically implied by the household simplex constraints.
+    lp.setBounds(J(1,k,0),J(1,k,.))
+    lp.setTol(tol)
+    v=lp.optimize()
+    if (missing(v) | lp.converged()!=1) {
+        printf("ecobounds: equivalent LP mode %g did not converge: %s\n",mode,lp.errortext())
+        return(J(0,1,.))
+    }
+    q=lp.parameters()'
+    if (rows(q)!=k | hasmissing(q)) return(J(0,1,.))
+    Q=B
+    for (z=1;z<=k;z++) {
+        i=hh[z]; j=ss[z]
+        if (mode==1) Q[i,j]=q[z]/(w[i]/cap)
+        else {
+            Q[i,j]=q[z]
+            Q[i,ref[i]]=Q[i,ref[i]]-q[z]
+        }
+    }
+    margin=w'*Q
+    res=max((max(abs(rowsum(Q):-1)),max(-Q),max(Q-A),max(lo-margin),max(margin-hi),0))
+    if (hasmissing(Q) | missing(res) | res>10*tol) return(J(0,1,.))
+    p=vec(Q')
+    return(p)
+}
+
 real colvector _ecb_lp_one(real matrix C, real matrix A, real colvector w,
     real rowvector lo, real rowvector hi, real scalar tol, real scalar maxcells,
     real scalar g, string scalar sense)
@@ -319,6 +509,8 @@ real colvector _ecb_lp_one(real matrix C, real matrix A, real colvector w,
     inequ=selectindex((lo':<hi'):&(hi':<1))
     ne=n+rows(eqs); ni=rows(ineql)+rows(inequ)
     if ((ne+ni)*k>maxcells) _ecb_fail("dense LP exceeds maxcells(); split disjoint groups or use binary solver",g,908)
+    // Preserve the original conservative dense-size guard and use binary presolve.
+    if (s==2) return(_ecb_lp_binary_reduced(C,A,w,lo,hi,tol,g,sense))
     E=J(ne,k,0); be=J(ne,1,1)
     I=J(ni,k,0); bi=J(ni,1,0)
     for (t=1;t<=k;t++) E[hh[t],t]=1
@@ -344,14 +536,25 @@ real colvector _ecb_lp_one(real matrix C, real matrix A, real colvector w,
     lp.setBounds(J(1,k,0),J(1,k,1))
     lp.setTol(tol)
     v=lp.optimize()
-    if (missing(v) | lp.converged()!=1) {
-        errprintf("Mata LP: %s\n",lp.errortext())
-        _ecb_fail("LP did not certify convergence (infeasible or numerical failure)",g,498)
+    if (!missing(v) & lp.converged()==1) {
+        q=lp.parameters()'
+        if (rows(q)==k & !hasmissing(q)) {
+            p=J(n*s,1,0); p[ix]=q
+            return(p)
+        }
     }
-    q=lp.parameters()'
-    if (rows(q)!=k | hasmissing(q)) _ecb_fail("invalid LP witness",g,498)
-    p=J(n*s,1,0); p[ix]=q
-    return(p)
+    // Preserve the original formulation's successful outcomes. Retry only after
+    // lack of a certificate; every retry uses the same feasible set and tol.
+    printf("ecobounds: group %g %s: original LP uncertified (%s); retrying equivalent LP\n",g,sense,lp.errortext())
+    for (t=1;t<=2;t++) {
+        p=_ecb_lp_retry(C,A,w,lo,hi,tol,maxcells,g,sense,t)
+        if (rows(p)==n*s & !hasmissing(p)) {
+            printf("ecobounds: group %g %s: equivalent LP mode %g certified\n",g,sense,t)
+            return(p)
+        }
+    }
+    _ecb_fail("LP did not certify convergence in any equivalent formulation",g,498)
+    return(J(0,1,.))
 }
 
 // Check each conditional probability and all marginal constraints.

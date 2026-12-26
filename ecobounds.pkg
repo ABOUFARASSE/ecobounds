@@ -1,8 +1,8 @@
 v 3
-d ecobounds: partial identification for policy microsimulation
-d Version 0.7.0-beta; Stata 17 syntax target
+d 'ECOBOUNDS': Stata module for partial identification and policy microsimulation
+d Version 0.7.1; requires Stata 17.0 or later
 d Author: Badr Aboufarasse; ecomicro project
-d Research beta; MIT license
+d MIT license; project website: https://aboufarasse.github.io/ecobounds/
 f ecobounds.ado
 f ecobounds.sthlp
 f ecobounds_bandinfer.ado

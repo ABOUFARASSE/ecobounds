@@ -1,42 +1,45 @@
-# ecobounds — Stata package for Partial Identification and Policy Microsimulation
+# ECOBOUNDS — Partial identification and policy microsimulation in Stata
 
-**0.7.0-beta research beta** | Badr ABOUFARASSE, PhD
+**Version 0.7.1 | Badr Aboufarasse, PhD | MIT**
 
-A Stata package for partial identification, weighted finite-state identification bounds, robust policy comparisons and distributional analysis under incomplete information. Developed by **Badr ABOUFARASSE, PhD**, for applied economics and policy microsimulation.
+ECOBOUNDS computes identification bounds for weighted finite-state allocation models, robust policy contrasts, and distributional vulnerability under incomplete information. It is designed for applied economics, including environmental and energy policy, household welfare and microsimulation.
 
-**[Official website and documentation](https://aboufarasse.github.io/ecobounds/)** · [Validation status](VALIDATION.md) · [Citation](CITATION.cff) · [Author ORCID](https://orcid.org/0000-0001-8083-5427)
+[Project website](https://aboufarasse.github.io/ecobounds/) · [Repository](https://github.com/ABOUFARASSE/ecobounds) · [User manual](docs/USER_MANUAL.pdf) · [Validation](VALIDATION.md) · [Citation](CITATION.cff)
 
-## What the package does
-- Computes lower and upper identification bounds under user-specified restrictions.
-- Optimizes weighted finite-state allocations and compares policy outcomes.
-- Provides dedicated commands for vulnerability gaps and assumption-specific inference and sensitivity analysis.
-- Supports research applications in environmental and energy economics, household welfare and distributional policy evaluation.
-
-The package implements partial-identification analysis; it does not automatically identify causal effects.
-
-## Installation
-Install the research beta from the repository root on the main branch:
-
+## Install locally
+Requires Stata 17 or later; version 0.7.1 passed native validation on Stata 17 IC for Windows. No external Stata add-ons are required. Extract this ZIP, then in Stata:
+```stata
+net install ecobounds, from("C:/path/to/ECOBOUNDS_0.7.1") replace
+which ecobounds
+ecobounds buildinfo
+help ecobounds
+```
+Replace the path with the folder containing ecobounds.pkg. Expected build: 0.7.1.
+Online GitHub installation (current main branch; confirm the build afterward):
 ```stata
 net install ecobounds, from("https://raw.githubusercontent.com/ABOUFARASSE/ecobounds/main/") replace
 ```
+For a fixed version, use the corresponding release tag when available or a pinned commit. SSC listing and acceptance are not claimed.
 
-For offline installation, extract the release ZIP and use `net install ecobounds, from("/absolute/path/to/extracted/folder") replace`.
-
+## Quick demonstration
 ```stata
-ecobounds buildinfo
 ecobounds gap, cp(600) cn(400) dp(200) dn(50) total(150) delta(.1)
 return list
 ```
-Expected bounds: 0.0347222222 and 0.2013888889 (proportions, not confidence limits).
+Expected identification bounds: 0.0347222222 and 0.2013888889 (proportions, not sampling confidence limits).
+Run examples/quickstart.do and examples/example.do in a fresh session; both clear data.
 
-## Scope and limitations
-`solve` and `compare` optimize weighted finite-state allocations under supplied constraints. `gap` bounds a two-group binary vulnerability contrast. `infer`, `popinfer`, `clusterbands`, `costbands`, `gapinfer`, `gapproj`, and `gapbands` have distinct assumptions; consult `help ecobounds` and the individual help files. No automatic causal identification, survey fusion, or general complex-survey inference is provided. `gapproj` projects external bands and does not certify their coverage. `gapbands` requires independent bounded clusters and fixed weights; it is not general ratio inference. The CV model is stylized. Dense LP can be memory intensive.
+## Features
+- solve / compare / check / report: finite-state weighted identification bounds, common-coupling contrasts, feasibility and endpoint witnesses.
+- infer / popinfer: assumption-specific confidence projections.
+- clusterbands / costbands / bandinfer: simultaneous concentration bands and fixed-roster projection.
+- gap / gapinfer / gapproj / gapbands: two-group vulnerability contrasts and uncertainty.
+- ecobounds_cv: stylized compensating-variation loss model.
 
-## Validation
-The predecessor passed 1,534 cumulative native reference scenarios and 1,515 empirical configurations. The beta installation was confirmed; the full native regression is deferred after an I/O error reproduced with native Stata alone. See VALIDATION.md. The numerical algorithms remain unchanged. Stata 17 syntax target; native Stata 17 compatibility remains unverified. Direct competitor execution remains pending.
+See the individual Stata help files for data formats, syntax and assumptions. Dense linear programming is memory intensive. This is not a general causal-identification, complex-survey, data-fusion or demand-estimation package. See [VALIDATION.md](VALIDATION.md) for precise evidence and limitations.
 
-## Citation and licensing
-See CITATION.cff and [the user manual](docs/USER_MANUAL.pdf). Software and accompanying documentation are licensed under MIT (see LICENSE). Third-party survey data are not included or licensed here. No DOI or SSC listing is claimed.
+## Citation
+Aboufarasse, Badr (2026). ECOBOUNDS: Partial Identification for Policy Microsimulation. Stata software, version 0.7.1. https://github.com/ABOUFARASSE/ecobounds. See CITATION.cff. MIT license; no DOI for this release or SSC approval is asserted. Third-party survey data are not included.
 
-References: Manski (2003), https://doi.org/10.1007/b97478; Imbens and Manski (2004), https://doi.org/10.1111/j.1468-0262.2004.00555.x.
+## Support
+Report a reproducible synthetic example, Stata version, OS, build identifier and error code via the repository issues page. Do not upload confidential household data.
