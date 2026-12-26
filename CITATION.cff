@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use this software, please cite this version."
+message: "Cite software build 0.7.1; documentation revision 0.7.2-doc does not change the software DOI."
 title: "ecobounds: Partial Identification for Policy Microsimulation"
 type: software
 version: 0.7.1

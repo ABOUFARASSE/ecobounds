@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.7.2-doc (2026-12-26; computational build remains 0.7.1)
+- Rewrites the eleven command help files and adds six cross-cutting navigation pages.
+- Adds thirteen synthetic examples and a reproducible installation and regression suite.
+- Phase 13A RC1: 43/43 native checks PASS; author confirmed Viewer rendering. Final status/label edits only in Phase 13B.
+- All eleven ado files match both the original SSC submission and the GitHub main branch byte for byte.
+- Aligns website, README, manual and local package descriptor with the documentation revision and author-confirmed SSC availability. Frozen tag and software DOI unchanged.
+
 ## Documentation refresh on main (2026-12-26; software remains 0.7.1)
 - Adds the version DOI and pinned GitHub installation instructions.
 - Publishes the extended user manual and synthetic application replication archive.
