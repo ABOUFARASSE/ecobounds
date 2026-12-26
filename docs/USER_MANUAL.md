@@ -2,7 +2,7 @@
 
 Badr Aboufarasse, PhD | Updated 26 December 2026 | MIT
 
-For the extended 28-page manual, see [USER_MANUAL.pdf](USER_MANUAL.pdf) ([LaTeX source](USER_MANUAL.tex)) and the [application replication archive](ECOBOUNDS_0.7.1_MANUAL_REPLICATION.zip). Software DOI: https://doi.org/10.5281/zenodo.25656569.
+For the extended manual, see [USER_MANUAL.pdf](USER_MANUAL.pdf) ([LaTeX source](USER_MANUAL.tex)) and the [application replication archive](ECOBOUNDS_0.7.1_MANUAL_REPLICATION.zip). Software DOI: https://doi.org/10.5281/zenodo.25656569.
 
 ## 1. Getting started
 
@@ -26,7 +26,9 @@ net install ecobounds, from("https://raw.githubusercontent.com/ABOUFARASSE/ecobo
 ecobounds buildinfo
 ```
 
-The build must be 0.7.1. This distribution is not an SSC listing; consult the repository for release and installation information. Do not confuse an earlier installed version with this one.
+For SSC use ssc install ecobounds, replace. The updated help becomes available from SSC after the maintainer updates the archive. For the current GitHub documentation use net install ecobounds, from("https://raw.githubusercontent.com/ABOUFARASSE/ecobounds/main/") replace after publication on main.
+
+The build must be 0.7.1. SSC availability was confirmed by the author. The 0.7.2-doc revision updates help only; the computational build remains 0.7.1. Do not confuse an earlier installed version with this one.
 
 ### A first reproducible demonstration
 
@@ -139,10 +141,14 @@ Cobb-Douglas utility x^(1-alpha)*(qclean+qdirty)^alpha, composite-good price one
 
 ### Evidence and release gate
 
-On Windows/Stata 17 IC, 0.7.1 passed 19/19 blocks (including preflight), 120/120 core cases, 55/55 H01 fixtures, and isolated installation with 22/22 ado/help paths. Counts overlap. Twelve initial LP failures were certified by Mode 1; direct Mode 2 matched four independent reference endpoints in scenario 18. No SSC publication, peer review or other OS certification is claimed. The author additionally reported all six extended application blocks passing and a standalone witness pass on 26 December 2026; the full new log was not independently reviewed. See [VALIDATION.md](../VALIDATION.md).
+On Windows/Stata 17 IC, 0.7.1 passed 19/19 blocks (including preflight), 120/120 core cases, 55/55 H01 fixtures, and isolated installation with 22/22 ado/help paths. Counts overlap. Twelve initial LP failures were certified by Mode 1; direct Mode 2 matched four independent reference endpoints in scenario 18. No peer review or other OS certification is claimed. The author additionally reported all six extended application blocks passing and a standalone witness pass on 26 December 2026; the full new log was not independently reviewed. See [VALIDATION.md](../VALIDATION.md).
 
 ### References and citation
 
 Manski (2003), Partial Identification of Probability Distributions, https://doi.org/10.1007/b97478. Imbens and Manski (2004), Econometrica, https://doi.org/10.1111/j.1468-0262.2004.00555.x. Clopper and Pearson (1934), Biometrika, https://doi.org/10.1093/biomet/26.4.404. Hoeffding (1963), JASA, https://doi.org/10.1080/01621459.1963.10500830. StataCorp, Mata LinearProgram, https://www.stata.com/manuals/m-5linearprogram.pdf.
 
 Cite: Aboufarasse, Badr (2026). ECOBOUNDS: Partial Identification for Policy Microsimulation (version 0.7.1) [Stata software]. Zenodo. https://doi.org/10.5281/zenodo.25656569. MIT license.
+
+## Documentation revision 0.7.2-doc
+
+The 17 Stata help pages include six thematic guides. The Phase 13A RC1 suite passed 43/43 native checks on Windows and the author confirmed Viewer rendering. See [validation scripts](ECOBOUNDS_0.7.2-doc_HELP_VALIDATION.zip) and [validation record](../VALIDATION.md). The revision does not change the 11 ado files or the software DOI.

@@ -22,7 +22,7 @@
 \DefineVerbatimEnvironment{stata}{Verbatim}{fontsize=\footnotesize,frame=lines,framesep=4pt}
 \providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
 \hypersetup{pdftitle={ECOBOUNDS 0.7.1 - User Manual},pdfauthor={Badreddine Aboufarasse}}
-\title{\textbf{ECOBOUNDS: Partial Identification\\for Policy Microsimulation}\\[.5em]\large Extended User Manual and Application Guide\\Version 0.7.1}
+\title{\textbf{ECOBOUNDS: Partial Identification\\for Policy Microsimulation}\\[.5em]\large Extended User Manual and Application Guide\\Computational build 0.7.1; documentation 0.7.2-doc}
 \author{Badreddine (Badr) Aboufarasse\thanks{ORCID: \href{https://orcid.org/0009-0001-1209-8872}{0009-0001-1209-8872}. Project website: \url{https://aboufarasse.github.io/ecobounds/}.}}
 \date{December 26, 2026}
 \begin{document}
@@ -72,9 +72,13 @@ help ecobounds
 \end{stata}
 
 The build must be 0.7.1. Installation from the public tag was confirmed
-by the author. The version is archived on Zenodo. SSC listing or
-acceptance is not claimed. Do not confuse an earlier installed version
-with this one.
+by the author. The version is archived on Zenodo. SSC availability was confirmed by the author. To install or refresh from SSC:
+\begin{stata}
+ssc install ecobounds, replace
+ecobounds buildinfo
+help ecobounds
+\end{stata}
+The documentation revision 0.7.2-doc changes help only. The updated SSC help becomes available once the maintainer processes the update. The new help can also be installed from the GitHub main branch after publication (use the frozen tag for the original archived release).
 
 \subsection{A first reproducible
 demonstration}\label{a-first-reproducible-demonstration}
@@ -358,8 +362,7 @@ On Windows/Stata 17 IC, 0.7.1 passed 19/19 blocks (including preflight),
 120/120 core cases, 55/55 H01 fixtures, and isolated installation with
 22/22 ado/help paths. Counts overlap. Twelve initially uncertified LP
 solutions were resolved by Mode 1; direct Mode 2 matched four
-independent reference endpoints in scenario 18. No SSC publication, peer
-review or other OS certification is claimed.
+independent reference endpoints in scenario 18. No peer review or other OS certification is claimed.
 
 \begin{table}[H]
 \centering
@@ -1061,10 +1064,11 @@ type "manual_validation_output/results.csv"
 \end{stata}
 The corrected runner constructs the synthetic tables using generate/replace rather than nested input/end blocks. Run the entire example or do-file in a single scope so that temporary-file macros remain defined. The test writes a text log and a CSV with one block status per application. Any nonzero return code is a failure requiring examination; it is not automatically a software defect, since an example or environment can also be at fault. Retain the log and CSV for diagnosis. Reference endpoints are stored separately in REFERENCE\_ENDPOINTS.csv; Python is optional and is needed only to rerun the independent benchmark.
 
+\subsection{Documentation revision 0.7.2-doc}
+The redesigned Stata help contains 17 pages, including six thematic guides: getting started, methods, examples, postestimation, troubleshooting and references. All 11 computational ado files are unchanged. Phase 13A RC1 passed 43 of 43 native checks on Stata 17 IC for Windows: 28 installed paths, one build check, 13 examples and one negative-option block. The author confirmed correct Viewer rendering. Phase 13B changes only status wording; consult the validation record before publication. Test results are not additive to previous validation counts.
 \subsection{Release checklist}
-The SSC submission source archive should contain the eleven ado files, their eleven help files, the license and a reproducible example. The archive maintainer generates the package descriptor. Before submission, verify that command names do not collide with existing Stata or SSC commands, run with variable abbreviation disabled, and make the software version and dependencies explicit. Consult the archive instructions cited below. The manual is an optional additional aid, not a prerequisite or evidence of SSC acceptance.
+The SSC update source archive contains eleven unchanged ado files, seventeen help files, the license and a reproducible example. The archive maintainer generates the package descriptor. Before submission, verify that command names do not collide with existing Stata or SSC commands, run with variable abbreviation disabled, and make the software version and dependencies explicit. Consult the archive instructions cited below. The manual is an optional additional aid, not a prerequisite or evidence of SSC acceptance.
 
-\clearpage
 \section{Frequently asked questions}
 \subsection*{Why does a point estimate lie inside a wide interval?}
 A point calculation based on a specific assignment may be feasible but need not be identified by the observed information. Width measures ambiguity conditional on the supplied data and restrictions, not a standard error.
@@ -1090,7 +1094,6 @@ The exact build string, operating system and Stata edition/version, the command 
 \subsection*{Does SSC inclusion imply peer review?}
 No. The archive instructions explicitly state that materials are warranted by their authors and do not require a functionality review for inclusion. Validation evidence and methodological claims should be independently assessed.
 
-\clearpage
 \section{References and citation}\label{references-and-citation}
 
 {\setlength{\parindent}{0pt}\setlength{\parskip}{3pt}\raggedright
