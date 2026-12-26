@@ -7,5 +7,13 @@ authors:
   - family-names: Aboufarasse
     given-names: Badr
     orcid: "https://orcid.org/0000-0001-8083-5427"
+url: "https://aboufarasse.github.io/ecobounds/"
 repository-code: "https://github.com/ABOUFARASSE/ecobounds"
+keywords:
+  - Stata
+  - partial identification
+  - identification bounds
+  - policy microsimulation
+  - distributional analysis
+  - applied econometrics
 license: MIT
