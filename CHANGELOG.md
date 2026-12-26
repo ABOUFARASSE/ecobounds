@@ -1,5 +1,11 @@
 # Changelog
 
+## Documentation refresh on main (2026-12-26; software remains 0.7.1)
+- Adds the version DOI and pinned GitHub installation instructions.
+- Publishes the extended user manual and synthetic application replication archive.
+- Records author-reported A1–A6 PASS and standalone witness PASS, with evidence limitations.
+- Updates the project website without changing its visual style or Google verification metadata. No changes to the immutable release tag, archive, or Stata computational code.
+
 ## 0.7.1 (2026-12-26)
 - Promotes validated 0.7.1-rc3 numerical implementation with no computational edits.
 - Updates build and witness software labels; schema unchanged.

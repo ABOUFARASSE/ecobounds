@@ -23,3 +23,20 @@ Bounds are sharp for the stated feasible probability coupling with fixed admissi
 
 ## Availability
 The public archive includes no raw survey microdata or author machine logs. Native validation evidence and regression fixtures remain in a separate author-only archive. No SSC acceptance or listing is claimed.
+
+## Extended manual checks (author-reported, 26 December 2026)
+
+The author supplied the following native Stata CSV output after using the parser-corrected runner:
+
+| Block | Return code | Status |
+|---|---:|---|
+| A1 | 0 | PASS |
+| A2 | 0 | PASS |
+| A3 | 0 | PASS |
+| A4 | 0 | PASS |
+| A5 | 0 | PASS |
+| A6 | 0 | PASS |
+
+The author separately confirmed the message WITNESS VALIDATION PASS after executing the complete standalone witness example (expected endpoints 25 and 35 and input-data comparison). The full new manual log was not supplied, so these results are reported at the status level, not independently audited against the logged commands. The first runner stopped at a nested input/end block during program definition; the corrected runner replaced ten such data blocks with equivalent generate/replace statements. No computational ado files changed. The new counts overlap conceptually with earlier tests and are not additive. The command-name preflight is still pending.
+
+The [extended user manual](docs/USER_MANUAL.pdf) and [replication archive](docs/ECOBOUNDS_0.7.1_MANUAL_REPLICATION.zip) are documentation supplements on main; the published v0.7.1 software is unchanged. Version DOI: https://doi.org/10.5281/zenodo.25656569.

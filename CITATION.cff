@@ -3,11 +3,12 @@ message: "If you use this software, please cite this version."
 title: "ecobounds: Partial Identification for Policy Microsimulation"
 type: software
 version: 0.7.1
+doi: "10.5281/zenodo.25656569"
 date-released: 2026-12-26
 authors:
   - family-names: Aboufarasse
     given-names: Badr
-    orcid: "https://orcid.org/0000-0001-8083-5427"
+    orcid: "https://orcid.org/0009-0001-1209-8872"
 url: "https://aboufarasse.github.io/ecobounds/"
 repository-code: "https://github.com/ABOUFARASSE/ecobounds"
 keywords:
