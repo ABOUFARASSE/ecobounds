@@ -1,11 +1,21 @@
-# ecobounds — Partial Identification for Policy Microsimulation
+# ecobounds — Stata package for Partial Identification and Policy Microsimulation
 
 **0.7.0-beta research beta** | Badr ABOUFARASSE, PhD
 
-A Stata toolkit for weighted finite-state identification bounds, robust policy comparisons and distributional analysis under incomplete information.
+A Stata package for partial identification, weighted finite-state identification bounds, robust policy comparisons and distributional analysis under incomplete information. Developed by **Badr ABOUFARASSE, PhD**, for applied economics and policy microsimulation.
+
+**[Official website and documentation](https://aboufarasse.github.io/ecobounds/)** · [Validation status](VALIDATION.md) · [Citation](CITATION.cff) · [Author ORCID](https://orcid.org/0000-0001-8083-5427)
+
+## What the package does
+- Computes lower and upper identification bounds under user-specified restrictions.
+- Optimizes weighted finite-state allocations and compares policy outcomes.
+- Provides dedicated commands for vulnerability gaps and assumption-specific inference and sensitivity analysis.
+- Supports research applications in environmental and energy economics, household welfare and distributional policy evaluation.
+
+The package implements partial-identification analysis; it does not automatically identify causal effects.
 
 ## Installation
-After the beta files have been published to the repository root on the main branch, install with:
+Install the research beta from the repository root on the main branch:
 
 ```stata
 net install ecobounds, from("https://raw.githubusercontent.com/ABOUFARASSE/ecobounds/main/") replace
