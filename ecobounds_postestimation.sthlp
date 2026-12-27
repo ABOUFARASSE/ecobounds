@@ -51,13 +51,13 @@ Save matrices or scalars immediately after the command because subsequent r-clas
 {p 8 8 2}
 {cmd:matrix list G}{p_end}
 {pstd}
-Run immediately after solve, compare, check or report. check uses a zero objective; it is not an interval estimate. report returns only r(groups), with columns ecb_group, N_hh, weight, lower, upper, width.{p_end}
+Inspect returned results immediately after solve, compare, check or report. Only solve and compare return overall r(lower), r(upper) and r(width). check uses a zero objective; it is not an interval estimate. report returns only r(groups), with columns ecb_group, N_hh, weight, lower, upper, width.{p_end}
 
 {marker witness_files}{...}
 {title:Witness files}
 
 {pstd}
-Use saving(filename) with solve or compare. Witnesses include ecb_group, ecb_id, ecb_state, ecb_weight, ecb_allowed, ecb_cost, ecb_marglo, ecb_marghi, ecb_p_lower, ecb_p_upper, ecb_mass_lower and ecb_mass_upper. Probabilities are conditional on unit; mass is represented survey weight times probability. Costs in a comparison are the difference.{p_end}
+Use saving(filename) with solve or compare. Witnesses include ecb_group, ecb_id, ecb_state, ecb_weight, ecb_allowed, ecb_cost, ecb_marglo, ecb_marghi, ecb_p_lower, ecb_p_upper, ecb_mass_lower and ecb_mass_upper. Probabilities are conditional on unit; mass is the original unit weight times its conditional state probability. Costs in a comparison are the difference.{p_end}
 
 {marker report}{...}
 {title:Report}
@@ -89,6 +89,6 @@ The inference commands have their own r() results and assumptions. Use their hel
 {pstd}
 Badreddine (Badr) Aboufarasse, PhD. Bordeaux School of Economics (affiliated researcher), France. {browse "https://orcid.org/0009-0001-1209-8872":ORCID}.{p_end}
 {pstd}
-{browse "https://aboufarasse.github.io/ecobounds/":Official website and manual}; {browse "https://github.com/ABOUFARASSE/ecobounds":repository}; {browse "https://doi.org/10.5281/zenodo.25656569":historical software DOI (version 0.7.1)}.{p_end}
+{browse "https://aboufarasse.github.io/ecobounds/":Official website and manual}; {browse "https://github.com/ABOUFARASSE/ecobounds":repository}; {browse "https://doi.org/10.5281/zenodo.25671857":software DOI (version 0.7.2)}; {browse "https://doi.org/10.5281/zenodo.25656569":historical software DOI (version 0.7.1)}.{p_end}
 {pstd}
-Version 0.7.2 incorporates positive objective normalization at all four existing scaling sites. The development build passed the native Phase 14B.2 suite on Stata 17 for Windows; see the website for release validation and limitations. MIT license.{p_end}
+MIT license. For release validation, scope and limitations, see {browse "https://aboufarasse.github.io/ecobounds/":the project website}.{p_end}

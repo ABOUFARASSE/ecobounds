@@ -14,7 +14,21 @@ net install ecobounds, from("https://raw.githubusercontent.com/ABOUFARASSE/ecobo
 ecobounds buildinfo
 help ecobounds
 ```
-Expected build 0.7.2. For an extracted archive, use the directory containing ecobounds.pkg instead. SSC still distributes version 0.7.1; do not use ssc install to obtain 0.7.2 until an SSC update is announced.
+Expected build 0.7.2. For an extracted archive, use the directory containing ecobounds.pkg instead. SSC is updated separately. Verify its reported build before using it; use GitHub if the required build or revised help is unavailable on SSC.
+
+## Revised documentation (27 December 2026)
+
+The computational build remains **0.7.2**. The latest documentation includes 17 revised Stata help pages, a 25-page user manual ([PDF](docs/USER_MANUAL.pdf), [LaTeX](docs/USER_MANUAL.tex)) and [synthetic documentation checks](docs/ECOBOUNDS_0.7.2_DOCUMENTATION_CHECKS.zip). The original tag retains its original documentation. To install the latest documentation from the default branch:
+
+```stata
+clear all
+net install ecobounds, from("https://raw.githubusercontent.com/ABOUFARASSE/ecobounds/main/") replace
+ecobounds buildinfo
+help ecobounds
+help ecobounds_getting_started
+```
+
+The main branch is mutable; use the fixed tag for the original software snapshot or the separately archived documentation revision for reproducibility. The author-executed documentation suite passed 55/55 checks; see [native results](validation/native_documentation_072/results.csv). SSC is updated separately; verify its build before using it. The original software DOI does not identify this revised documentation bit-for-bit.
 
 ## Features
 - solve / compare / check / report: weighted finite-state bounds, common coupling, feasibility and endpoint witnesses.

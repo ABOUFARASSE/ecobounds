@@ -19,39 +19,33 @@ Software build 0.7.2 | Stata 17 or later.{p_end}
 {marker example_catalogue}{...}
 {title:Example catalogue}
 
+{pstd}
+Choose a topic below to open its help page and runnable example. All examples are synthetic; their headings are descriptive topics, not files that must be installed separately.{p_end}
 {phang}
-{bf:unrestricted.do} Two households, no share restrictions; [15,45].{p_end}
+{bf:Unrestricted and exact shares} {help ecobounds} (mean, comparison, feasibility and saved allocation).{p_end}
 {phang}
-{bf:core.do} Exact shares, comparison, feasibility and witness.{p_end}
+{bf:Multiple groups and three states} See the complete example below.{p_end}
 {phang}
-{bf:groups_multistate.do} Multiple groups and state counts; binary versus LP where applicable.{p_end}
+{bf:Compensating variation} {help ecobounds_cv}.{p_end}
 {phang}
-{bf:cv.do} Stylized welfare costs followed by allocation.{p_end}
+{bf:Fixed-roster categorical uncertainty} {help ecobounds_infer}.{p_end}
 {phang}
-{bf:infer.do} Fixed-roster categorical uncertainty.{p_end}
+{bf:Population type-state projection} {help ecobounds_popinfer}.{p_end}
 {phang}
-{bf:popinfer.do} Population type-state projection.{p_end}
+{bf:Independent bounded cluster shares} {help ecobounds_clusterbands}.{p_end}
 {phang}
-{bf:clusterbands.do} Independent bounded cluster shares.{p_end}
+{bf:Independent bounded cost draws} {help ecobounds_costbands}.{p_end}
 {phang}
-{bf:costbands.do} Independent bounded draws.{p_end}
+{bf:Joint margin and cost bands} {help ecobounds_bandinfer}.{p_end}
 {phang}
-{bf:joint_bands.do} Joint margin and cost confidence projection.{p_end}
-{phang}
-{bf:gap.do} Two-group vulnerability identification.{p_end}
-{phang}
-{bf:gapinfer.do} Binomial vulnerability inference.{p_end}
-{phang}
-{bf:gapproj.do} External vulnerability bands.{p_end}
-{phang}
-{bf:gapbands.do} Independent weighted cluster vulnerability.{p_end}
+{bf:Vulnerability identification and inference} {help ecobounds_gap}, {help ecobounds_gapinfer}, {help ecobounds_gapproj}, {help ecobounds_gapbands}.{p_end}
 
 {marker multistate_example}{...}
 {title:Multistate example}
 
 {pstd}
-Run the following examples as complete do-files in a disposable session. They clear or replace the current dataset. Temporary files are used; local macros must remain in the same do-file. The assertions compare synthetic reference values, not real-world estimates.{p_end}
-{title:Groups multistate}
+Run each complete example in a fresh session or after saving your work. The code clears or replaces the data in memory. Temporary files and local macros remain available only within the running do-file. All data and expected results are synthetic.{p_end}
+{title:Multiple groups and three states}
 {p 8 8 2}
 {cmd:version 17.0}{p_end}
 {p 8 8 2}
@@ -225,13 +219,13 @@ Run the following examples as complete do-files in a disposable session. They cl
 {p 8 8 2}
 {cmd:assert abs(r(lower)-16/3)<1e-6 & abs(r(upper)-9)<1e-6}{p_end}
 {pstd}
-The same scripts are included in the Phase 13A validation package. The Phase 13A native example suite passed; the author confirmed correct Viewer rendering.{p_end}
+The example is self-contained: run the entire block in a do-file. A successful assertion checks the stated numerical reference, not the validity of an empirical sampling design.{p_end}
 
 {marker remaining_examples}{...}
 {title:Remaining examples}
 
 {pstd}
-Complete executable scripts are included in the Phase 13A package; individual command help includes the corresponding example. All examples use synthetic data, so no restricted data are needed. Check assertions before adapting to substantive data.{p_end}
+The individual command help pages contain complete synthetic examples. Additional scripts are available from the {browse "https://github.com/ABOUFARASSE/ecobounds/tree/v0.7.2/examples":release examples} and the {browse "https://github.com/ABOUFARASSE/ecobounds/blob/v0.7.2/docs/ECOBOUNDS_0.7.2_VALIDATION.zip":supplementary validation archive}. These resources are separate from the SSC installation. Run the assertions before adapting the examples to substantive data.{p_end}
 
 {marker interpretation}{...}
 {title:Interpretation}
@@ -251,6 +245,6 @@ Do not interpret the synthetic numerical results as empirical estimates. The exa
 {pstd}
 Badreddine (Badr) Aboufarasse, PhD. Bordeaux School of Economics (affiliated researcher), France. {browse "https://orcid.org/0009-0001-1209-8872":ORCID}.{p_end}
 {pstd}
-{browse "https://aboufarasse.github.io/ecobounds/":Official website and manual}; {browse "https://github.com/ABOUFARASSE/ecobounds":repository}; {browse "https://doi.org/10.5281/zenodo.25656569":historical software DOI (version 0.7.1)}.{p_end}
+{browse "https://aboufarasse.github.io/ecobounds/":Official website and manual}; {browse "https://github.com/ABOUFARASSE/ecobounds":repository}; {browse "https://doi.org/10.5281/zenodo.25671857":software DOI (version 0.7.2)}; {browse "https://doi.org/10.5281/zenodo.25656569":historical software DOI (version 0.7.1)}.{p_end}
 {pstd}
-Version 0.7.2 incorporates positive objective normalization at all four existing scaling sites. The development build passed the native Phase 14B.2 suite on Stata 17 for Windows; see the website for release validation and limitations. MIT license.{p_end}
+MIT license. For release validation, scope and limitations, see {browse "https://aboufarasse.github.io/ecobounds/":the project website}.{p_end}

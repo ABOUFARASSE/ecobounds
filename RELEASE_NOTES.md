@@ -8,3 +8,9 @@
 - GitHub and Zenodo distribution; SSC stays at 0.7.1. No claim of peer review or cross-platform certification.
 - The curated release asset excludes raw microdata and survey-derived fixtures. The automatically archived GitHub snapshot also contained three legacy ZIPs; see ARCHIVE_PROVENANCE.md. DOI of published 0.7.2: https://doi.org/10.5281/zenodo.25671857. Previous DOI 10.5281/zenodo.25656569 is for 0.7.1 only.
 - Phase 14F: post-publication documentation and citation update only; Stata code and validation results unchanged. The fixed tag and original release assets are not rewritten.
+
+## 0.7.2 — documentation revision (27 December 2026)
+- Revised 17 SMCL help pages, clarified syntax, options, returned results, assumptions and limitations.
+- Updated the 25-page user manual (PDF and LaTeX), with expanded examples, numerical evidence and interpretation.
+- Added a reproducible synthetic documentation-test suite and author-executed 55/55 result CSV.
+- No changes to the 11 ado programs, computational build, package manifest or SSC distribution. The original release tag and DOI continue to identify the original snapshot.

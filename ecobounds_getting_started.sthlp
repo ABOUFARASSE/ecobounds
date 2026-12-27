@@ -22,32 +22,40 @@ Software build 0.7.2 | Stata 17 or later.{p_end}
 {title:Overview}
 
 {pstd}
-Use ECOBOUNDS when unit-level outcomes under several states are known or constructed, but their latent assignment is only partially observed. The estimand is a weighted mean or a common-coupling contrast.{p_end}
+Use ECOBOUNDS when unit-level outcomes under several states are known or constructed, but their latent assignment is only partially observed. For the core allocation problem, the target is a weighted mean or a contrast evaluated under the same unknown assignment for both policies.{p_end}
+{pstd}
+A roster is the list of units represented by the data. A state is a possible mutually exclusive condition of a unit, such as a technology or adjustment option. Margins are lower and upper shares for each state within a group, not individual assignments. A saved witness is a compatible allocation attaining a reported endpoint, not an estimate of the true assignment.{p_end}
 
 {marker installation}{...}
 {title:Installation}
 
 {p 8 8 2}
-{cmd:ssc install ecobounds}{p_end}
+{cmd:ssc install ecobounds, replace}{p_end}
 {p 8 8 2}
 {cmd:ecobounds buildinfo}{p_end}
 {p 8 8 2}
 {cmd:help ecobounds}{p_end}
 {pstd}
-SSC still distributes the earlier 0.7.1 build. For 0.7.2 install from the local package directory or the pinned GitHub tag v0.7.2 after publication. Check {cmd:ecobounds buildinfo}; expected build 0.7.2.{p_end}
+Verify that the loaded build is 0.7.2. If SSC still serves an earlier build, install the fixed GitHub release instead. Use one installation source at a time; use {cmd:which ecobounds} to check the loaded file.{p_end}
+{p 8 8 2}
+{cmd:net install ecobounds, ///}{p_end}
+{p 8 8 2}
+{cmd:    from("https://raw.githubusercontent.com/ABOUFARASSE/ecobounds/v0.7.2/") replace}{p_end}
+{pstd}
+The {browse "https://github.com/ABOUFARASSE/ecobounds/releases/tag/v0.7.2":fixed release} includes the installation manifest and supplementary examples. The SSC distribution may not contain the same auxiliary files.{p_end}
 
 {marker prepare_your_data}{...}
 {title:Prepare your data}
 
 {pstd}
-Create one row per unit-state, including forbidden states; use numeric keys, positive unit weights constant within ID, a group constant within ID, and finite outcomes on allowed states. Create a separate group-state DTA file with lower and upper shares or explicitly select unrestricted. Do not divide weights by the number of repeated states.{p_end}
+For solve, compare and check, create one row per unit-state, including forbidden states. Use numeric identifiers, positive unit weights and group membership constant within ID, and finite outcomes on allowed states. Create a separate group-state Stata dataset (.dta) with lower and upper shares, or select unrestricted. Repeat the original unit weight on each state row; do not divide it by the number of states.{p_end}
 
 {marker first_example}{...}
 {title:First example}
 
 {pstd}
-Run the following examples as complete do-files in a disposable session. They clear or replace the current dataset. Temporary files are used; local macros must remain in the same do-file. The assertions compare synthetic reference values, not real-world estimates.{p_end}
-{title:Unrestricted}
+Run each complete example in a fresh session or after saving your work. The code clears or replaces the data in memory. Temporary files and local macros remain available only within the running do-file. All data and expected results are synthetic.{p_end}
+{title:Unrestricted assignment}
 {p 8 8 2}
 {cmd:version 17.0}{p_end}
 {p 8 8 2}
@@ -75,7 +83,7 @@ Run the following examples as complete do-files in a disposable session. They cl
 {p 8 8 2}
 {cmd:assert abs(r(lower)-15)<1e-8 & abs(r(upper)-45)<1e-8}{p_end}
 {pstd}
-The same scripts are included in the Phase 13A validation package. The Phase 13A native example suite passed; the author confirmed correct Viewer rendering.{p_end}
+The example is self-contained: run the entire block in a do-file. A successful assertion checks the stated numerical reference, not the validity of an empirical sampling design.{p_end}
 
 {marker which_command}{...}
 {title:Which command?}
@@ -113,6 +121,6 @@ An identification interval measures what is compatible with the maintained assum
 {pstd}
 Badreddine (Badr) Aboufarasse, PhD. Bordeaux School of Economics (affiliated researcher), France. {browse "https://orcid.org/0009-0001-1209-8872":ORCID}.{p_end}
 {pstd}
-{browse "https://aboufarasse.github.io/ecobounds/":Official website and manual}; {browse "https://github.com/ABOUFARASSE/ecobounds":repository}; {browse "https://doi.org/10.5281/zenodo.25656569":historical software DOI (version 0.7.1)}.{p_end}
+{browse "https://aboufarasse.github.io/ecobounds/":Official website and manual}; {browse "https://github.com/ABOUFARASSE/ecobounds":repository}; {browse "https://doi.org/10.5281/zenodo.25671857":software DOI (version 0.7.2)}; {browse "https://doi.org/10.5281/zenodo.25656569":historical software DOI (version 0.7.1)}.{p_end}
 {pstd}
-Version 0.7.2 incorporates positive objective normalization at all four existing scaling sites. The development build passed the native Phase 14B.2 suite on Stata 17 for Windows; see the website for release validation and limitations. MIT license.{p_end}
+MIT license. For release validation, scope and limitations, see {browse "https://aboufarasse.github.io/ecobounds/":the project website}.{p_end}

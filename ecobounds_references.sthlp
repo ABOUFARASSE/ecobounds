@@ -20,7 +20,9 @@ Software build 0.7.2 | Stata 17 or later.{p_end}
 {title:Software citation}
 
 {pstd}
-Aboufarasse, B. 2026. ecobounds: Partial Identification for Policy Microsimulation. Version v0.7.1. Zenodo. {browse "https://doi.org/10.5281/zenodo.25656569":DOI}. Historical release. Cite version 0.7.2 via its fixed GitHub tag until its own DOI is assigned.{p_end}
+Aboufarasse, B. 2026. ecobounds: Partial Identification for Policy Microsimulation. Version 0.7.2. Zenodo. {browse "https://doi.org/10.5281/zenodo.25671857":DOI}.{p_end}
+{pstd}
+Historical release: version 0.7.1, {browse "https://doi.org/10.5281/zenodo.25656569":DOI}. Cite the version actually used. The version-specific DOI identifies the archived software release; later help-only revisions may differ from that archive.
 
 {marker partial_identification}{...}
 {title:Partial identification}
@@ -68,6 +70,6 @@ The sources motivate the methods; they do not imply that ECOBOUNDS implements ev
 {pstd}
 Badreddine (Badr) Aboufarasse, PhD. Bordeaux School of Economics (affiliated researcher), France. {browse "https://orcid.org/0009-0001-1209-8872":ORCID}.{p_end}
 {pstd}
-{browse "https://aboufarasse.github.io/ecobounds/":Official website and manual}; {browse "https://github.com/ABOUFARASSE/ecobounds":repository}; {browse "https://doi.org/10.5281/zenodo.25656569":historical software DOI (version 0.7.1)}.{p_end}
+{browse "https://aboufarasse.github.io/ecobounds/":Official website and manual}; {browse "https://github.com/ABOUFARASSE/ecobounds":repository}; {browse "https://doi.org/10.5281/zenodo.25671857":software DOI (version 0.7.2)}; {browse "https://doi.org/10.5281/zenodo.25656569":historical software DOI (version 0.7.1)}.{p_end}
 {pstd}
-Version 0.7.2 incorporates positive objective normalization at all four existing scaling sites. The development build passed the native Phase 14B.2 suite on Stata 17 for Windows; see the website for release validation and limitations. MIT license.{p_end}
+MIT license. For release validation, scope and limitations, see {browse "https://aboufarasse.github.io/ecobounds/":the project website}.{p_end}

@@ -53,7 +53,7 @@ Software build 0.7.2 | Stata 17 or later.{p_end}
 {pstd}
 The analyst supplies a fixed roster of units, their state-contingent outcomes and admissible states, and information on within-group state shares. The command bounds a weighted mean without imputing a joint allocation. It is not a causal estimator, a demand model, or a complex survey estimator.{p_end}
 {pstd}
-For a compact guide, see {help ecobounds_getting_started}. The dispatcher also supports infer, popinfer, clusterbands, costbands, bandinfer, gap, gapinfer, gapproj and gapbands. These actions have dedicated syntax and assumptions.{p_end}
+Start with {help ecobounds_getting_started} for installation, data preparation and a first example. The {browse "https://aboufarasse.github.io/ecobounds/":project website} provides the extended manual and release resources. The dispatcher also supports infer, popinfer, clusterbands, costbands, bandinfer, gap, gapinfer, gapproj and gapbands. These actions have dedicated syntax and assumptions.{p_end}
 
 {marker command_overview}{...}
 {title:Command overview}
@@ -111,7 +111,7 @@ For example, household IDs 1 and 2, each with states 0 and 1, equal weights and 
 {phang}
 {bf:allowed(varname)} Optional binary support (0 or 1). Default all allowed. Retain forbidden rows; at least one state per unit.{p_end}
 {phang}
-{bf:margins(filename)} Stata DTA file with exactly one row per group-state, matching key names, plus numeric lower and upper in [0,1]. Exact shares use lower=upper. Unknown cells use [0,1].{p_end}
+{bf:margins(filename)} Stata DTA file with exactly one row per group-state, matching key names, plus numeric lower and upper in [0,1]. Exact shares use lower=upper. Unknown cells use [0,1]. The names lower and upper are reserved and cannot be ID, group or state names.{p_end}
 {phang}
 {bf:unrestricted} Use [0,1] margins on every state; still enforce support and row probabilities. Mutually exclusive with margins().{p_end}
 {phang}
@@ -141,8 +141,8 @@ Binary groups use sorted incremental costs and clipped feasible state mass. For 
 {pstd}
 Unrestricted mean loss: [15,45]; equal state margins: [25,35]; policy A minus B under common coupling: [5,5].{p_end}
 {pstd}
-Run the following examples as complete do-files in a disposable session. They clear or replace the current dataset. Temporary files are used; local macros must remain in the same do-file. The assertions compare synthetic reference values, not real-world estimates.{p_end}
-{title:Unrestricted}
+Run each complete example in a fresh session or after saving your work. The code clears or replaces the data in memory. Temporary files and local macros remain available only within the running do-file. All data and expected results are synthetic.{p_end}
+{title:Unrestricted assignment}
 {p 8 8 2}
 {cmd:version 17.0}{p_end}
 {p 8 8 2}
@@ -169,7 +169,7 @@ Run the following examples as complete do-files in a disposable session. They cl
 {cmd:    weight(wt) unrestricted}{p_end}
 {p 8 8 2}
 {cmd:assert abs(r(lower)-15)<1e-8 & abs(r(upper)-45)<1e-8}{p_end}
-{title:Core}
+{title:Known state shares and saved allocations}
 {p 8 8 2}
 {cmd:version 17.0}{p_end}
 {p 8 8 2}
@@ -259,7 +259,7 @@ Run the following examples as complete do-files in a disposable session. They cl
 {p 8 8 2}
 {cmd:cf _all using "`base'", all}{p_end}
 {pstd}
-The same scripts are included in the Phase 13A validation package. The Phase 13A native example suite passed; the author confirmed correct Viewer rendering.{p_end}
+The example is self-contained: run the entire block in a do-file. A successful assertion checks the stated numerical reference, not the validity of an empirical sampling design.{p_end}
 
 {marker stored_results}{...}
 {title:Stored results}
@@ -297,7 +297,7 @@ No automatic sampling uncertainty; use a justified inference command. No overlap
 {title:Troubleshooting}
 
 {pstd}
-Return code 198 signals invalid syntax or constraints such as supplying both margin choices; 459 can indicate mismatched keys; 498 may indicate infeasibility or numerical failure; 908 can indicate the dense-size guard. Other Stata errors may occur. See {help ecobounds_troubleshooting}.{p_end}
+Return code 198 signals invalid syntax or options, such as supplying both margin choices; 459 can indicate mismatched keys; 498 may indicate infeasibility or numerical failure; 908 can indicate the dense-size guard. Other Stata errors may occur. See {help ecobounds_troubleshooting}.{p_end}
 
 {marker references}{...}
 {title:References}
@@ -325,6 +325,6 @@ StataCorp. Mata Reference Manual, LinearProgram(): linear programming. {browse "
 {pstd}
 Badreddine (Badr) Aboufarasse, PhD. Bordeaux School of Economics (affiliated researcher), France. {browse "https://orcid.org/0009-0001-1209-8872":ORCID}.{p_end}
 {pstd}
-{browse "https://aboufarasse.github.io/ecobounds/":Official website and manual}; {browse "https://github.com/ABOUFARASSE/ecobounds":repository}; {browse "https://doi.org/10.5281/zenodo.25656569":historical software DOI (version 0.7.1)}.{p_end}
+{browse "https://aboufarasse.github.io/ecobounds/":Official website and manual}; {browse "https://github.com/ABOUFARASSE/ecobounds":repository}; {browse "https://doi.org/10.5281/zenodo.25671857":software DOI (version 0.7.2)}; {browse "https://doi.org/10.5281/zenodo.25656569":historical software DOI (version 0.7.1)}.{p_end}
 {pstd}
-Version 0.7.2 incorporates positive objective normalization at all four existing scaling sites. The development build passed the native Phase 14B.2 suite on Stata 17 for Windows; see the website for release validation and limitations. MIT license.{p_end}
+MIT license. For release validation, scope and limitations, see {browse "https://aboufarasse.github.io/ecobounds/":the project website}.{p_end}

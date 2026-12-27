@@ -68,8 +68,8 @@ Let p=cp/(cp+cn), t=total/(cp+cn), dP=dp/(cp+dp), dN=dn/(cn+dn), and h=qP-qN. Th
 {title:Examples}
 
 {pstd}
-Run the following examples as complete do-files in a disposable session. They clear or replace the current dataset. Temporary files are used; local macros must remain in the same do-file. The assertions compare synthetic reference values, not real-world estimates.{p_end}
-{title:Gap}
+Run each complete example in a fresh session or after saving your work. The code clears or replaces the data in memory. Temporary files and local macros remain available only within the running do-file. All data and expected results are synthetic.{p_end}
+{title:Vulnerability gap}
 {p 8 8 2}
 {cmd:version 17.0}{p_end}
 {p 8 8 2}
@@ -87,7 +87,7 @@ Run the following examples as complete do-files in a disposable session. They cl
 {p 8 8 2}
 {cmd:    abs(r(upper)-(0.201388888889))<1e-6}{p_end}
 {pstd}
-The same scripts are included in the Phase 13A validation package. The Phase 13A native example suite passed; the author confirmed correct Viewer rendering.{p_end}
+The example is self-contained: run the entire block in a do-file. A successful assertion checks the stated numerical reference, not the validity of an empirical sampling design.{p_end}
 
 {marker stored_results}{...}
 {title:Stored results}
@@ -137,6 +137,6 @@ Tamer, E. 2010. Partial identification in econometrics. Annual Review of Economi
 {pstd}
 Badreddine (Badr) Aboufarasse, PhD. Bordeaux School of Economics (affiliated researcher), France. {browse "https://orcid.org/0009-0001-1209-8872":ORCID}.{p_end}
 {pstd}
-{browse "https://aboufarasse.github.io/ecobounds/":Official website and manual}; {browse "https://github.com/ABOUFARASSE/ecobounds":repository}; {browse "https://doi.org/10.5281/zenodo.25656569":historical software DOI (version 0.7.1)}.{p_end}
+{browse "https://aboufarasse.github.io/ecobounds/":Official website and manual}; {browse "https://github.com/ABOUFARASSE/ecobounds":repository}; {browse "https://doi.org/10.5281/zenodo.25671857":software DOI (version 0.7.2)}; {browse "https://doi.org/10.5281/zenodo.25656569":historical software DOI (version 0.7.1)}.{p_end}
 {pstd}
-Version 0.7.2 incorporates positive objective normalization at all four existing scaling sites. The development build passed the native Phase 14B.2 suite on Stata 17 for Windows; see the website for release validation and limitations. MIT license.{p_end}
+MIT license. For release validation, scope and limitations, see {browse "https://aboufarasse.github.io/ecobounds/":the project website}.{p_end}

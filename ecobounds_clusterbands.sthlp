@@ -50,15 +50,15 @@ One row per group-cluster-state; all states in each group-cluster, unique numeri
 {title:Options}
 
 {phang}
-{bf:group(varname)} Numeric disjoint group; constant within ID.{p_end}
+{bf:group(varname)} Numeric group identifier; the group-cluster pair defines a cluster within a group.{p_end}
 {phang}
-{bf:state(varname)} Numeric state identifier; each group must have an explicit rectangular state grid.{p_end}
+{bf:state(varname)} Numeric state identifier. Each cluster within a group must contain the same complete set of group states.{p_end}
 {phang}
-{bf:cluster(varname)} Cluster ID unique in combination with group and state.{p_end}
+{bf:cluster(varname)} Numeric cluster identifier. The group-cluster-state combination must uniquely identify rows.{p_end}
 {phang}
 {bf:share(varname)} Known bounded share for each cluster-state.{p_end}
 {phang}
-{bf:saving(filename)} Output DTA containing group/state, lower, upper, center, radius, nclusters.{p_end}
+{bf:saving(filename)} Output DTA retaining the specified group and state key names, plus lower, upper, center, radius and nclusters. Do not name either key after these output variables.{p_end}
 {phang}
 {bf:weight(varname)} Optional fixed positive cluster mass; normalized separately by group.{p_end}
 {phang}
@@ -76,8 +76,8 @@ For fixed normalized weights omega_j, radius=sqrt(sum(omega_j^2)*ln(2J/alpha)/2)
 {title:Examples}
 
 {pstd}
-Run the following examples as complete do-files in a disposable session. They clear or replace the current dataset. Temporary files are used; local macros must remain in the same do-file. The assertions compare synthetic reference values, not real-world estimates.{p_end}
-{title:Clusterbands}
+Run each complete example in a fresh session or after saving your work. The code clears or replaces the data in memory. Temporary files and local macros remain available only within the running do-file. All data and expected results are synthetic.{p_end}
+{title:Cluster share bands}
 {p 8 8 2}
 {cmd:version 17.0}{p_end}
 {p 8 8 2}
@@ -115,7 +115,7 @@ Run the following examples as complete do-files in a disposable session. They cl
 {p 8 8 2}
 {cmd:assert nclusters==100}{p_end}
 {pstd}
-The same scripts are included in the Phase 13A validation package. The Phase 13A native example suite passed; the author confirmed correct Viewer rendering.{p_end}
+The example is self-contained: run the entire block in a do-file. A successful assertion checks the stated numerical reference, not the validity of an empirical sampling design.{p_end}
 
 {marker stored_results}{...}
 {title:Stored results}
@@ -157,6 +157,6 @@ Hoeffding, W. 1963. Probability inequalities for sums of bounded random variable
 {pstd}
 Badreddine (Badr) Aboufarasse, PhD. Bordeaux School of Economics (affiliated researcher), France. {browse "https://orcid.org/0009-0001-1209-8872":ORCID}.{p_end}
 {pstd}
-{browse "https://aboufarasse.github.io/ecobounds/":Official website and manual}; {browse "https://github.com/ABOUFARASSE/ecobounds":repository}; {browse "https://doi.org/10.5281/zenodo.25656569":historical software DOI (version 0.7.1)}.{p_end}
+{browse "https://aboufarasse.github.io/ecobounds/":Official website and manual}; {browse "https://github.com/ABOUFARASSE/ecobounds":repository}; {browse "https://doi.org/10.5281/zenodo.25671857":software DOI (version 0.7.2)}; {browse "https://doi.org/10.5281/zenodo.25656569":historical software DOI (version 0.7.1)}.{p_end}
 {pstd}
-Version 0.7.2 incorporates positive objective normalization at all four existing scaling sites. The development build passed the native Phase 14B.2 suite on Stata 17 for Windows; see the website for release validation and limitations. MIT license.{p_end}
+MIT license. For release validation, scope and limitations, see {browse "https://aboufarasse.github.io/ecobounds/":the project website}.{p_end}

@@ -54,7 +54,7 @@ One row per type-state; numeric unique type-state key, full rectangular state gr
 {phang}
 {bf:type(varname)} Global known type identifier.{p_end}
 {phang}
-{bf:group(varname)} Numeric disjoint group; constant within ID.{p_end}
+{bf:group(varname)} Numeric disjoint group; constant within each type.{p_end}
 {phang}
 {bf:state(varname)} Numeric state identifier; each group must have an explicit rectangular state grid.{p_end}
 {phang}
@@ -66,13 +66,13 @@ One row per type-state; numeric unique type-state key, full rectangular state gr
 {phang}
 {bf:stotal(#)} Externally verified group-state sample size.{p_end}
 {phang}
-{bf:allowed(varname)} Optional binary support (0 or 1). Default all allowed. Retain forbidden rows; at least one state per unit.{p_end}
+{bf:allowed(varname)} Optional binary support (0 or 1). Default all allowed. Retain forbidden rows; at least one allowed state per type.{p_end}
 {phang}
 {bf:level(#)} Confidence level in percent, strictly between 0 and 100; default 95.{p_end}
 {phang}
-{bf:maxcells(#)} Default 2000000; positive integer guard on dense coefficient cells, per group; not a total-memory limit.{p_end}
+{bf:maxcells(#)} Default 2000000; positive integer guard on the single population LP, not a per-group limit. With M distinct type and group-state margins and K allowed edges, the guard checks (5*M+1)*K; it is not a total-memory limit.{p_end}
 {phang}
-{bf:tol(#)} Default 1e-8; positive and at most 1e-5. LP convergence and witness checks use stated tolerance; witness residual threshold 10*tol. Do not inflate it to hide infeasibility.{p_end}
+{bf:tol(#)} Default 1e-8; positive and at most 1e-5. The LP uses this tolerance and checks mass feasibility against 10*tol; no witness file is saved.{p_end}
 
 {marker methods_and_formulas}{...}
 {title:Methods and formulas}
@@ -84,8 +84,8 @@ Construct CP bands across all distinct type and group-state events, allocating a
 {title:Examples}
 
 {pstd}
-Run the following examples as complete do-files in a disposable session. They clear or replace the current dataset. Temporary files are used; local macros must remain in the same do-file. The assertions compare synthetic reference values, not real-world estimates.{p_end}
-{title:Popinfer}
+Run each complete example in a fresh session or after saving your work. The code clears or replaces the data in memory. Temporary files and local macros remain available only within the running do-file. All data and expected results are synthetic.{p_end}
+{title:Finite-type population inference}
 {p 8 8 2}
 {cmd:version 17.0}{p_end}
 {p 8 8 2}
@@ -129,7 +129,7 @@ Run the following examples as complete do-files in a disposable session. They cl
 {p 8 8 2}
 {cmd:assert abs(r(lower)-(21.1768571762))<1e-6 & abs(r(upper)-(41.3719047064))<1e-6}{p_end}
 {pstd}
-The same scripts are included in the Phase 13A validation package. The Phase 13A native example suite passed; the author confirmed correct Viewer rendering.{p_end}
+The example is self-contained: run the entire block in a do-file. A successful assertion checks the stated numerical reference, not the validity of an empirical sampling design.{p_end}
 
 {marker stored_results}{...}
 {title:Stored results}
@@ -187,6 +187,6 @@ Fan, Y., E. Guerre, and D. Zhu. 2017. Partial identification of functionals of t
 {pstd}
 Badreddine (Badr) Aboufarasse, PhD. Bordeaux School of Economics (affiliated researcher), France. {browse "https://orcid.org/0009-0001-1209-8872":ORCID}.{p_end}
 {pstd}
-{browse "https://aboufarasse.github.io/ecobounds/":Official website and manual}; {browse "https://github.com/ABOUFARASSE/ecobounds":repository}; {browse "https://doi.org/10.5281/zenodo.25656569":historical software DOI (version 0.7.1)}.{p_end}
+{browse "https://aboufarasse.github.io/ecobounds/":Official website and manual}; {browse "https://github.com/ABOUFARASSE/ecobounds":repository}; {browse "https://doi.org/10.5281/zenodo.25671857":software DOI (version 0.7.2)}; {browse "https://doi.org/10.5281/zenodo.25656569":historical software DOI (version 0.7.1)}.{p_end}
 {pstd}
-Version 0.7.2 incorporates positive objective normalization at all four existing scaling sites. The development build passed the native Phase 14B.2 suite on Stata 17 for Windows; see the website for release validation and limitations. MIT license.{p_end}
+MIT license. For release validation, scope and limitations, see {browse "https://aboufarasse.github.io/ecobounds/":the project website}.{p_end}

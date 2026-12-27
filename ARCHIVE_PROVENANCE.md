@@ -9,3 +9,6 @@ Software release: 27 December 2026. Author: Badreddine Aboufarasse ([ORCID](http
 - SSC distribution remains at 0.7.1. No private survey data, GHS-derived fixture or native logs are included in the Phase 14F curated tree.
 
 See [Zenodo file policy](https://help.zenodo.org/docs/deposit/manage-files/) and [versioning policy](https://help.zenodo.org/docs/deposit/manage-versions/).
+
+## Subsequent documentation revision (27 December 2026)
+The 17 help files and revised manual are the author-tested documentation revision. All 11 ado files and the installation manifest remain byte-identical; the website stylesheet and Google verification tag are preserved. The revised distribution adds a public synthetic documentation suite and sanitized native results. The fixed v0.7.2 tag and DOI 10.5281/zenodo.25671857 remain historical identifiers; no existing tag, archive, or SSC installation is rewritten by this preparation. A new Zenodo version, labelled 0.7.2-doc (documentation revision of computational build 0.7.2), is recommended to preserve the original published files. Its own DOI is assigned upon publication and is not yet asserted here.

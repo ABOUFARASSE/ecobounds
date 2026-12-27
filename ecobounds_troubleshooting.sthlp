@@ -67,7 +67,7 @@ Use method(lp) for a binary cross-check where feasible; compare endpoints, not p
 {title:Validation}
 
 {pstd}
-Run examples as full do-files in a disposable session. The Phase 13A validation suite temporarily installs a local copy and checks execution, paths, and build. Inspect each help page in Viewer separately for rendering and navigation.{p_end}
+Run examples as complete do-files in a fresh Stata session, after saving your work. Confirm the software version and installation path; if an example fails, retain its full log. Additional synthetic replication resources are available from the {browse "https://github.com/ABOUFARASSE/ecobounds/blob/v0.7.2/docs/ECOBOUNDS_0.7.2_VALIDATION.zip":release validation archive}.{p_end}
 
 {marker also_see}{...}
 {title:Also see}
@@ -81,6 +81,6 @@ Run examples as full do-files in a disposable session. The Phase 13A validation 
 {pstd}
 Badreddine (Badr) Aboufarasse, PhD. Bordeaux School of Economics (affiliated researcher), France. {browse "https://orcid.org/0009-0001-1209-8872":ORCID}.{p_end}
 {pstd}
-{browse "https://aboufarasse.github.io/ecobounds/":Official website and manual}; {browse "https://github.com/ABOUFARASSE/ecobounds":repository}; {browse "https://doi.org/10.5281/zenodo.25656569":historical software DOI (version 0.7.1)}.{p_end}
+{browse "https://aboufarasse.github.io/ecobounds/":Official website and manual}; {browse "https://github.com/ABOUFARASSE/ecobounds":repository}; {browse "https://doi.org/10.5281/zenodo.25671857":software DOI (version 0.7.2)}; {browse "https://doi.org/10.5281/zenodo.25656569":historical software DOI (version 0.7.1)}.{p_end}
 {pstd}
-Version 0.7.2 incorporates positive objective normalization at all four existing scaling sites. The development build passed the native Phase 14B.2 suite on Stata 17 for Windows; see the website for release validation and limitations. MIT license.{p_end}
+MIT license. For release validation, scope and limitations, see {browse "https://aboufarasse.github.io/ecobounds/":the project website}.{p_end}
