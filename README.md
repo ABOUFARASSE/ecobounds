@@ -51,4 +51,14 @@ The release build 0.7.2 passed all 12 master blocks and 1,790 detailed test reco
 ## Citation
 Aboufarasse, Badreddine. ECOBOUNDS: Partial Identification for Policy Microsimulation, version 0.7.2. [GitHub release](https://github.com/ABOUFARASSE/ecobounds/releases/tag/v0.7.2). [ORCID](https://orcid.org/0009-0001-1209-8872). Version-specific software DOI: [10.5281/zenodo.25671857](https://doi.org/10.5281/zenodo.25671857). The previous DOI https://doi.org/10.5281/zenodo.25656569 identifies 0.7.1 only.
 
+### Published archival identifiers
+| Archive | DOI |
+|---|---|
+| Software release 0.7.2 | [10.5281/zenodo.25671857](https://doi.org/10.5281/zenodo.25671857) |
+| Documentation revision 0.7.2-doc | [10.5281/zenodo.25692612](https://doi.org/10.5281/zenodo.25692612) |
+| Historical software release 0.7.1 | [10.5281/zenodo.25656569](https://doi.org/10.5281/zenodo.25656569) |
+| All versions (concept DOI) | [10.5281/zenodo.25656568](https://doi.org/10.5281/zenodo.25656568) |
+
+For numerical reproducibility, cite the DOI of the exact software release or archived distribution used. For the revised help, 25-page manual and documentation checks, cite the documentation revision 0.7.2-doc. The concept DOI resolves to the latest archived version and should not be used to identify an exact snapshot. The computational build remains 0.7.2. The current website is mutable and may contain post-publication bibliographic updates.
+
 Report reproducible synthetic examples, version, OS, and error codes in [Issues](https://github.com/ABOUFARASSE/ecobounds/issues). Do not upload confidential household data. SSC distribution does not imply scientific endorsement.

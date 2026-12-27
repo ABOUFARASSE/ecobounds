@@ -51,3 +51,7 @@
 - Updated the 25-page user manual (PDF and LaTeX), with expanded examples, numerical evidence and interpretation.
 - Added a reproducible synthetic documentation-test suite and author-executed 55/55 result CSV.
 - No changes to the 11 ado programs, computational build, package manifest or SSC distribution. The original release tag and DOI continue to identify the original snapshot.
+
+## Bibliographic synchronization — 27 December 2026
+- Documentation revision 0.7.2-doc published at [10.5281/zenodo.25692612](https://doi.org/10.5281/zenodo.25692612); all-version concept DOI [10.5281/zenodo.25656568](https://doi.org/10.5281/zenodo.25656568).
+- The original software DOI [10.5281/zenodo.25671857](https://doi.org/10.5281/zenodo.25671857), historical release DOI [10.5281/zenodo.25656569](https://doi.org/10.5281/zenodo.25656569), version 0.7.2, computational source, help, manual PDF/LaTeX, tests, and SSC distribution are unchanged. Only citation metadata and cross-references on the current GitHub branch have been updated.

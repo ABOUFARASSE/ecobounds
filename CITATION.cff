@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "Please cite this exact software version."
+message: "For computational release 0.7.2, cite the software DOI below. For the archived revised documentation 0.7.2-doc, cite 10.5281/zenodo.25692612. All-version concept DOI: 10.5281/zenodo.25656568; use version-specific DOIs for reproducibility."
 title: "ecobounds: Partial Identification for Policy Microsimulation"
 type: software
 version: "0.7.2"
@@ -13,3 +13,26 @@ url: "https://aboufarasse.github.io/ecobounds/"
 repository-code: "https://github.com/ABOUFARASSE/ecobounds/tree/v0.7.2"
 keywords: [Stata, partial identification, policy microsimulation, identification bounds, applied econometrics]
 license: MIT
+
+references:
+  - type: software
+    title: "ecobounds: Partial Identification for Policy Microsimulation"
+    authors:
+      - family-names: Aboufarasse
+        given-names: Badreddine
+        orcid: "https://orcid.org/0009-0001-1209-8872"
+    version: "0.7.2-doc"
+    doi: "10.5281/zenodo.25692612"
+    date-released: "2026-12-27"
+    publisher:
+      name: Zenodo
+    notes: "Documentation revision of computational build 0.7.2."
+  - type: software
+    title: "ecobounds: Partial Identification for Policy Microsimulation"
+    authors:
+      - family-names: Aboufarasse
+        given-names: Badreddine
+        orcid: "https://orcid.org/0009-0001-1209-8872"
+    version: "0.7.1"
+    doi: "10.5281/zenodo.25656569"
+    notes: "Historical software release."
