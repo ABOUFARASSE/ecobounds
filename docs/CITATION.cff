@@ -3,6 +3,8 @@ message: "Please cite this exact software version."
 title: "ecobounds: Partial Identification for Policy Microsimulation"
 type: software
 version: "0.7.2"
+doi: "10.5281/zenodo.25671857"
+date-released: "2026-12-27"
 authors:
   - family-names: Aboufarasse
     given-names: Badreddine

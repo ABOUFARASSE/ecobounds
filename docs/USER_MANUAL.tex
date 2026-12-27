@@ -24,7 +24,7 @@
 \hypersetup{pdftitle={ECOBOUNDS 0.7.2 - User Manual},pdfauthor={Badreddine Aboufarasse}}
 \title{\textbf{ECOBOUNDS: Partial Identification\\for Policy Microsimulation}\\[.5em]\large Extended User Manual and Application Guide\\Software build 0.7.2}
 \author{Badreddine (Badr) Aboufarasse\thanks{ORCID: \href{https://orcid.org/0009-0001-1209-8872}{0009-0001-1209-8872}. Project website: \url{https://aboufarasse.github.io/ecobounds/}.}}
-\date{December 26, 2026}
+\date{December 27, 2026 (documentation update)}
 \begin{document}
 \raggedbottom
 \maketitle
@@ -32,6 +32,7 @@
 ECOBOUNDS is a Stata and Mata toolkit for weighted finite-state partial identification, robust policy comparisons, distributional vulnerability, and assumption-specific uncertainty projection. This extended manual presents the data contract, theoretical model, command selection and six synthetic applications with independent reference calculations, executable examples and a separate native validation protocol and author-reported application results. Version 0.7.2 requires Stata 17 or later and is distributed under the MIT license. It is not a general causal estimator, a fitted demand model, or a complex-survey inference package.
 \end{abstract}
 \noindent\textit{Keywords:} Partial identification, policy microsimulation, linear programming, welfare analysis, Stata.\\
+\noindent\textit{Software DOI (version 0.7.2):} \href{https://doi.org/10.5281/zenodo.25671857}{10.5281/zenodo.25671857}.\\
 \noindent\textit{Historical software DOI (version 0.7.1):} \href{https://doi.org/10.5281/zenodo.25656569}{10.5281/zenodo.25656569}.
 \setcounter{tocdepth}{1}
 \makeatletter\renewcommand{\l@section}{\@dottedtocline{1}{0em}{3em}}\makeatother
@@ -71,13 +72,13 @@ ecobounds buildinfo
 help ecobounds
 \end{stata}
 
-The build must be 0.7.2. Use the fixed tag after publication. SSC still distributes 0.7.1; the command below installs the earlier build, not 0.7.2:
+The build must be 0.7.2. Use the published fixed tag. SSC still distributes 0.7.1; the command below installs the earlier build, not 0.7.2:
 \begin{stata}
 ssc install ecobounds, replace
 ecobounds buildinfo
 help ecobounds
 \end{stata}
-The version-specific DOI for 0.7.2 will be assigned on archive publication. The 0.7.1 DOI remains historical.
+The version-specific DOI for 0.7.2 is \href{https://doi.org/10.5281/zenodo.25671857}{10.5281/zenodo.25671857}. The 0.7.1 DOI remains historical.
 
 \subsection{A first reproducible
 demonstration}\label{a-first-reproducible-demonstration}
@@ -1112,7 +1113,7 @@ StataCorp. \textit{Mata Reference Manual: LinearProgram}. \url{https://www.stata
 }
 
 Aboufarasse, Badr. 2026. \emph{ECOBOUNDS: Partial Identification for
-Policy Microsimulation} (Version 0.7.2) {[}Computer software{]}. GitHub. MIT license. Historical version 0.7.1 DOI: \url{https://doi.org/10.5281/zenodo.25656569}.
+Policy Microsimulation} (Version 0.7.2) {[}Computer software{]}. Zenodo. \url{https://doi.org/10.5281/zenodo.25671857}. MIT license. Historical version 0.7.1 DOI: \url{https://doi.org/10.5281/zenodo.25656569}.
 
 Release: \url{https://github.com/ABOUFARASSE/ecobounds/releases/tag/v0.7.2}.
 

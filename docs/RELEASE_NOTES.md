@@ -5,5 +5,6 @@
 - Eleven ado modules, seventeen help pages, extended manual, and synthetic scientific validation suite.
 - Phase 14D final release evidence (27 December 2026, Stata 17 Windows x86-64): 12/12 native blocks and 1,790/1,790 overlapping detailed records; 28/28 installed ado/help paths; author-confirmed Viewer rendering and help links. See VALIDATION.md and the public synthetic validation evidence.
 - Stata 17+, MIT, no third-party Stata packages.
-- GitHub distribution only at present; SSC stays at 0.7.1. No claim of peer review or cross-platform certification.
-- No raw microdata or survey-derived fixtures in the public archive. Previous DOI 10.5281/zenodo.25656569 is for 0.7.1 only.
+- GitHub and Zenodo distribution; SSC stays at 0.7.1. No claim of peer review or cross-platform certification.
+- The curated release asset excludes raw microdata and survey-derived fixtures. The automatically archived GitHub snapshot also contained three legacy ZIPs; see https://github.com/ABOUFARASSE/ecobounds/blob/main/ARCHIVE_PROVENANCE.md. DOI of published 0.7.2: https://doi.org/10.5281/zenodo.25671857. Previous DOI 10.5281/zenodo.25656569 is for 0.7.1 only.
+- Phase 14F: post-publication documentation and citation update only; Stata code and validation results unchanged. The fixed tag and original release assets are not rewritten.

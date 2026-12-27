@@ -1,8 +1,8 @@
 # ECOBOUNDS 0.7.2 — Quick user guide
 
-Badr Aboufarasse, PhD | Updated 26 December 2026 | MIT
+Badr Aboufarasse, PhD | Updated 27 December 2026 (documentation only) | MIT
 
-For the extended manual, see [USER_MANUAL.pdf](USER_MANUAL.pdf) ([LaTeX source](USER_MANUAL.tex)) and the [application replication archive](ECOBOUNDS_0.7.2_VALIDATION.zip). Historical 0.7.1 DOI: https://doi.org/10.5281/zenodo.25656569.
+For the extended manual, see [USER_MANUAL.pdf](USER_MANUAL.pdf) ([LaTeX source](USER_MANUAL.tex)) and the [application replication archive](ECOBOUNDS_0.7.2_VALIDATION.zip). Software DOI for 0.7.2: https://doi.org/10.5281/zenodo.25671857. Historical 0.7.1 DOI: https://doi.org/10.5281/zenodo.25656569.
 
 ## 1. Getting started
 
@@ -10,7 +10,7 @@ ECOBOUNDS computes lower and upper identification bounds when household outcomes
 
 ### Installation from the release archive
 
-Requires Stata 17 or later. Native validation of version 0.7.1 passed on Stata 17 IC for Windows. No external Stata packages are needed. Extract the archive, and point Stata at the folder containing ecobounds.pkg.
+Requires Stata 17 or later. The 0.7.2 release passed native validation on Stata 17 Windows x86-64; earlier 0.7.1 tests are historical. No external Stata packages are needed. Extract the archive, and point Stata at the folder containing ecobounds.pkg.
 
 ```stata
 net install ecobounds, from("C:/path/to/ECOBOUNDS_0.7.2") replace
@@ -26,7 +26,7 @@ net install ecobounds, from("https://raw.githubusercontent.com/ABOUFARASSE/ecobo
 ecobounds buildinfo
 ```
 
-SSC still installs 0.7.1. For 0.7.2 use the local archive or the fixed GitHub tag once published. Expected build: 0.7.2.
+SSC still installs 0.7.1. For 0.7.2 use the local archive or the published fixed GitHub tag. Expected build: 0.7.2.
 
 ### A first reproducible demonstration
 
@@ -145,7 +145,7 @@ On Windows/Stata 17 IC, 0.7.1 passed 19/19 blocks (including preflight), 120/120
 
 Manski (2003), Partial Identification of Probability Distributions, https://doi.org/10.1007/b97478. Imbens and Manski (2004), Econometrica, https://doi.org/10.1111/j.1468-0262.2004.00555.x. Clopper and Pearson (1934), Biometrika, https://doi.org/10.1093/biomet/26.4.404. Hoeffding (1963), JASA, https://doi.org/10.1080/01621459.1963.10500830. StataCorp, Mata LinearProgram, https://www.stata.com/manuals/m-5linearprogram.pdf.
 
-Cite version 0.7.2 via the fixed GitHub tag; old DOI https://doi.org/10.5281/zenodo.25656569 identifies version 0.7.1 only.
+Cite version 0.7.2 via https://doi.org/10.5281/zenodo.25671857 and the fixed GitHub tag; old DOI https://doi.org/10.5281/zenodo.25656569 identifies version 0.7.1 only.
 
 
 ## Version 0.7.2
