@@ -1,5 +1,5 @@
 {smcl}
-{* *! version 0.7.2-doc 26dec2026}{...}
+{* *! version 0.7.2 26dec2026}{...}
 {vieweralsosee "ecobounds" "help ecobounds"}{...}
 {vieweralsosee "ecobounds_examples" "help ecobounds_examples"}{...}
 {vieweralsosee "ecobounds_methods" "help ecobounds_methods"}{...}
@@ -17,7 +17,7 @@
 {title:Getting started with ECOBOUNDS}
 
 {pstd}
-Documentation revision 0.7.2-doc | computational build 0.7.1 | Stata 17 or later.{p_end}
+Software build 0.7.2 | Stata 17 or later.{p_end}
 {marker overview}{...}
 {title:Overview}
 
@@ -34,7 +34,7 @@ Use ECOBOUNDS when unit-level outcomes under several states are known or constru
 {p 8 8 2}
 {cmd:help ecobounds}{p_end}
 {pstd}
-The SSC command installs the currently published version. The updated documentation can also be installed from the local source directory or the project repository. Its buildinfo intentionally reports 0.7.1.{p_end}
+SSC still distributes the earlier 0.7.1 build. For 0.7.2 install from the local package directory or the pinned GitHub tag v0.7.2 after publication. Check {cmd:ecobounds buildinfo}; expected build 0.7.2.{p_end}
 
 {marker prepare_your_data}{...}
 {title:Prepare your data}
@@ -113,6 +113,6 @@ An identification interval measures what is compatible with the maintained assum
 {pstd}
 Badreddine (Badr) Aboufarasse, PhD. Bordeaux School of Economics (affiliated researcher), France. {browse "https://orcid.org/0009-0001-1209-8872":ORCID}.{p_end}
 {pstd}
-{browse "https://aboufarasse.github.io/ecobounds/":Official website and manual}; {browse "https://github.com/ABOUFARASSE/ecobounds":repository}; {browse "https://doi.org/10.5281/zenodo.25656569":software DOI for computational release 0.7.1}.{p_end}
+{browse "https://aboufarasse.github.io/ecobounds/":Official website and manual}; {browse "https://github.com/ABOUFARASSE/ecobounds":repository}; {browse "https://doi.org/10.5281/zenodo.25656569":historical software DOI (version 0.7.1)}.{p_end}
 {pstd}
-Documentation revision 0.7.2-doc; computational build 0.7.1. No algorithm has been changed. Phase 13A native tests passed on Stata 17 IC for Windows; Viewer rendering was confirmed by the author. MIT license.{p_end}
+Version 0.7.2 incorporates positive objective normalization at all four existing scaling sites. The development build passed the native Phase 14B.2 suite on Stata 17 for Windows; see the website for release validation and limitations. MIT license.{p_end}

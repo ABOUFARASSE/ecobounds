@@ -1,5 +1,5 @@
 {smcl}
-{* *! version 0.7.2-doc 26dec2026}{...}
+{* *! version 0.7.2 26dec2026}{...}
 {vieweralsosee "ecobounds" "help ecobounds"}{...}
 {vieweralsosee "ecobounds_getting_started" "help ecobounds_getting_started"}{...}
 {vieweralsosee "ecobounds_cv" "help ecobounds_cv"}{...}
@@ -15,7 +15,7 @@
 {title:ECOBOUNDS -- Replicable synthetic examples}
 
 {pstd}
-Documentation revision 0.7.2-doc | computational build 0.7.1 | Stata 17 or later.{p_end}
+Software build 0.7.2 | Stata 17 or later.{p_end}
 {marker example_catalogue}{...}
 {title:Example catalogue}
 
@@ -251,6 +251,6 @@ Do not interpret the synthetic numerical results as empirical estimates. The exa
 {pstd}
 Badreddine (Badr) Aboufarasse, PhD. Bordeaux School of Economics (affiliated researcher), France. {browse "https://orcid.org/0009-0001-1209-8872":ORCID}.{p_end}
 {pstd}
-{browse "https://aboufarasse.github.io/ecobounds/":Official website and manual}; {browse "https://github.com/ABOUFARASSE/ecobounds":repository}; {browse "https://doi.org/10.5281/zenodo.25656569":software DOI for computational release 0.7.1}.{p_end}
+{browse "https://aboufarasse.github.io/ecobounds/":Official website and manual}; {browse "https://github.com/ABOUFARASSE/ecobounds":repository}; {browse "https://doi.org/10.5281/zenodo.25656569":historical software DOI (version 0.7.1)}.{p_end}
 {pstd}
-Documentation revision 0.7.2-doc; computational build 0.7.1. No algorithm has been changed. Phase 13A native tests passed on Stata 17 IC for Windows; Viewer rendering was confirmed by the author. MIT license.{p_end}
+Version 0.7.2 incorporates positive objective normalization at all four existing scaling sites. The development build passed the native Phase 14B.2 suite on Stata 17 for Windows; see the website for release validation and limitations. MIT license.{p_end}

@@ -1,76 +1,40 @@
 # ECOBOUNDS — Partial identification and policy microsimulation in Stata
 
-**Computational build 0.7.1 | Documentation revision 0.7.2-doc | Badr Aboufarasse, PhD | MIT**
+**Software version 0.7.2 | Stata 17+ | MIT | Badreddine (Badr) Aboufarasse**
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25656569.svg)](https://doi.org/10.5281/zenodo.25656569)
+ECOBOUNDS computes weighted finite-state identification bounds, robust policy comparisons, allocation witnesses, and assumption-specific uncertainty projections under incomplete information.
 
-ECOBOUNDS computes identification bounds for weighted finite-state allocation models, robust policy contrasts, and distributional vulnerability under incomplete information. It is designed for applied economics, including environmental and energy policy, household welfare and microsimulation.
+[Project website](https://aboufarasse.github.io/ecobounds/) · [User manual](docs/USER_MANUAL.pdf) · [Synthetic validation and examples](docs/ECOBOUNDS_0.7.2_VALIDATION.zip) · [Validation](VALIDATION.md) · [Citation](CITATION.cff)
 
-[Project website](https://aboufarasse.github.io/ecobounds/) · [Repository](https://github.com/ABOUFARASSE/ecobounds) · [Extended user manual (PDF)](docs/USER_MANUAL.pdf) · [Application replication files](docs/ECOBOUNDS_0.7.1_MANUAL_REPLICATION.zip) · [Validation](VALIDATION.md) · [Citation](CITATION.cff) · [Zenodo](https://doi.org/10.5281/zenodo.25656569) · [Release v0.7.1](https://github.com/ABOUFARASSE/ecobounds/releases/tag/v0.7.1)
-
-## Installation
-
-Install the SSC package (availability confirmed by the author). The updated help files become available through SSC once the archive maintainer processes the update:
-
+## Install
+For reproducibility use the fixed GitHub tag once published:
 ```stata
-ssc install ecobounds, replace
+clear all
+net install ecobounds, from("https://raw.githubusercontent.com/ABOUFARASSE/ecobounds/v0.7.2/") replace
 ecobounds buildinfo
 help ecobounds
 ```
+Expected build 0.7.2. For an extracted archive, use the directory containing ecobounds.pkg instead. SSC still distributes version 0.7.1; do not use ssc install to obtain 0.7.2 until an SSC update is announced.
 
-To install the latest documentation directly from GitHub after publication on main:
+## Features
+- solve / compare / check / report: weighted finite-state bounds, common coupling, feasibility and endpoint witnesses.
+- infer / popinfer: assumption-specific confidence projection.
+- clusterbands / costbands / bandinfer: simultaneous bands and fixed-roster projection.
+- gap / gapinfer / gapproj / gapbands: two-group vulnerability contrasts and uncertainty.
+- ecobounds_cv: stylized compensating-variation loss model.
 
-```stata
-net install ecobounds, from("https://raw.githubusercontent.com/ABOUFARASSE/ecobounds/main/") replace
-ecobounds buildinfo
-help ecobounds
-```
-
-Requires Stata 17 or later; version 0.7.1 passed native validation on Stata 17 IC for Windows. No external Stata add-ons are required. Extract this ZIP, then in Stata:
-```stata
-net install ecobounds, from("C:/path/to/ECOBOUNDS_0.7.1") replace
-which ecobounds
-ecobounds buildinfo
-help ecobounds
-```
-Replace the path with the folder containing ecobounds.pkg. Expected build: 0.7.1.
-Online GitHub installation (pinned, published version 0.7.1):
-```stata
-net install ecobounds, from("https://raw.githubusercontent.com/ABOUFARASSE/ecobounds/v0.7.1/") replace
-```
-The archived software release is identified by the version-specific DOI https://doi.org/10.5281/zenodo.25656569. SSC availability was confirmed by the author; archive inclusion is not peer review. The documentation revision does not change the pinned v0.7.1 release.
-
-## Quick demonstration
 ```stata
 ecobounds gap, cp(600) cn(400) dp(200) dn(50) total(150) delta(.1)
 return list
 ```
-Expected identification bounds: 0.0347222222 and 0.2013888889 (proportions, not sampling confidence limits).
-Run examples/quickstart.do and examples/example.do in a fresh session; both clear data.
+Expected bounds 0.0347222222 and 0.2013888889 (proportions, not sampling confidence limits).
 
-## Features
-- solve / compare / check / report: finite-state weighted identification bounds, common-coupling contrasts, feasibility and endpoint witnesses.
-- infer / popinfer: assumption-specific confidence projections.
-- clusterbands / costbands / bandinfer: simultaneous concentration bands and fixed-roster projection.
-- gap / gapinfer / gapproj / gapbands: two-group vulnerability contrasts and uncertainty.
-- ecobounds_cv: stylized compensating-variation loss model.
+## Numerical robustness
+Version 0.7.2 normalizes by the positive maximum absolute objective coefficient (or 1 for an all-zero objective) in four existing scaling paths, including small objectives. No change to feasible sets, solver tolerances, retry logic, weighting, witness schema or output units. No third-party Stata packages are needed. Dense LP can be memory-intensive. Not a general causal estimator, demand estimator or complex-survey inference package.
 
-See the individual Stata help files for data formats, syntax and assumptions. Dense linear programming is memory intensive. This is not a general causal-identification, complex-survey, data-fusion or demand-estimation package. See [VALIDATION.md](VALIDATION.md) for precise evidence and limitations.
-
-## Stata help and documentation revision
-
-The 17 help pages include six new navigation entries: ecobounds_getting_started, ecobounds_methods, ecobounds_examples, ecobounds_postestimation, ecobounds_troubleshooting, and ecobounds_references. Open them with help. All 11 ado files are unchanged. Phase 13A RC1 passed 43/43 native checks on Stata 17 IC for Windows, and the author confirmed correct Viewer rendering. Phase 13B updates status text only; see [validation](VALIDATION.md) and [reproduction files](docs/ECOBOUNDS_0.7.2-doc_HELP_VALIDATION.zip).
-
-## Extended applications and reproducibility
-
-The [extended user manual](docs/USER_MANUAL.pdf) includes six reproducible synthetic applications: carbon pricing and welfare, energy poverty, unlinked population data, robust policy comparison, distributional weighting, and statistical uncertainty. The [replication archive](docs/ECOBOUNDS_0.7.1_MANUAL_REPLICATION.zip) contains a corrected Stata runner, independent reference endpoints and optional Python benchmark.
-
-Author-reported native results on 26 December 2026: all six application blocks returned zero; the standalone witness check passed. The full extended-suite log was not independently inspected. See [VALIDATION.md](VALIDATION.md) for the recorded release validation and additional evidence.
-
-Documentation updates on the main branch do not change the frozen v0.7.1 tag or Zenodo archive. The main-branch SHA256SUMS manifests cover the listed repository files, not the byte identity of the archived release ZIP.
+The release build 0.7.2 passed all 12 master blocks and 1,790 detailed test records on Stata 17 Windows x86-64 (27 December 2026), including 450 historical benchmarks, 599 extended actions, 324 scale checks and 33 GHS aggregate-derived checks. Counts overlap; timing includes repeated runs and warmups. The 28 installed ado/help files matched the distributed sources after newline normalization, and the author confirmed correct Viewer rendering and help links. The public evidence excludes GHS aggregate rows and private logs. No peer review, other platform certification or guarantees for arbitrary ill-conditioning are claimed.
 
 ## Citation
-Aboufarasse, Badr (2026). *ECOBOUNDS: Partial Identification for Policy Microsimulation* (version 0.7.1) [Stata software]. Zenodo. https://doi.org/10.5281/zenodo.25656569. See [CITATION.cff](CITATION.cff). MIT license; SSC distribution does not imply scientific endorsement. Third-party survey data are not included.
+Aboufarasse, Badreddine. ECOBOUNDS: Partial Identification for Policy Microsimulation, version 0.7.2. [GitHub release](https://github.com/ABOUFARASSE/ecobounds/releases/tag/v0.7.2). [ORCID](https://orcid.org/0009-0001-1209-8872). Version-specific Zenodo DOI will be added to the main branch once assigned; previous DOI https://doi.org/10.5281/zenodo.25656569 identifies 0.7.1, not 0.7.2.
 
-## Support
-Report a reproducible synthetic example, Stata version, OS, build identifier and error code via the repository issues page. Do not upload confidential household data.
+Report reproducible synthetic examples, version, OS, and error codes in [Issues](https://github.com/ABOUFARASSE/ecobounds/issues). Do not upload confidential household data. SSC distribution does not imply scientific endorsement.

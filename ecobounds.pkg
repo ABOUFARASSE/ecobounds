@@ -1,6 +1,6 @@
 v 3
 d ECOBOUNDS: Partial Identification for Policy Microsimulation
-d Documentation revision 0.7.2-doc; computation 0.7.1
+d Software version 0.7.2; objective normalization and expanded documentation
 d Stata 17.0 or later
 d Badreddine Aboufarasse
 d https://aboufarasse.github.io/ecobounds/

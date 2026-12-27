@@ -1,21 +1,13 @@
 cff-version: 1.2.0
-message: "Cite software build 0.7.1; documentation revision 0.7.2-doc does not change the software DOI."
+message: "Please cite this exact software version."
 title: "ecobounds: Partial Identification for Policy Microsimulation"
 type: software
-version: 0.7.1
-doi: "10.5281/zenodo.25656569"
-date-released: 2026-12-26
+version: "0.7.2"
 authors:
   - family-names: Aboufarasse
-    given-names: Badr
+    given-names: Badreddine
     orcid: "https://orcid.org/0009-0001-1209-8872"
 url: "https://aboufarasse.github.io/ecobounds/"
-repository-code: "https://github.com/ABOUFARASSE/ecobounds"
-keywords:
-  - Stata
-  - partial identification
-  - identification bounds
-  - policy microsimulation
-  - distributional analysis
-  - applied econometrics
+repository-code: "https://github.com/ABOUFARASSE/ecobounds/tree/v0.7.2"
+keywords: [Stata, partial identification, policy microsimulation, identification bounds, applied econometrics]
 license: MIT
