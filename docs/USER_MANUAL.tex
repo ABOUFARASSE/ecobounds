@@ -21,18 +21,18 @@
 \renewcommand{\thesubsection}{\thesection.\Alph{subsection}}
 \DefineVerbatimEnvironment{stata}{Verbatim}{fontsize=\footnotesize,frame=lines,framesep=4pt}
 \providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
-\hypersetup{pdftitle={ECOBOUNDS 0.7.1 - User Manual},pdfauthor={Badreddine Aboufarasse}}
-\title{\textbf{ECOBOUNDS: Partial Identification\\for Policy Microsimulation}\\[.5em]\large Extended User Manual and Application Guide\\Computational build 0.7.1; documentation 0.7.2-doc}
+\hypersetup{pdftitle={ECOBOUNDS 0.7.2 - User Manual},pdfauthor={Badreddine Aboufarasse}}
+\title{\textbf{ECOBOUNDS: Partial Identification\\for Policy Microsimulation}\\[.5em]\large Extended User Manual and Application Guide\\Software build 0.7.2}
 \author{Badreddine (Badr) Aboufarasse\thanks{ORCID: \href{https://orcid.org/0009-0001-1209-8872}{0009-0001-1209-8872}. Project website: \url{https://aboufarasse.github.io/ecobounds/}.}}
 \date{December 26, 2026}
 \begin{document}
 \raggedbottom
 \maketitle
 \begin{abstract}
-ECOBOUNDS is a Stata and Mata toolkit for weighted finite-state partial identification, robust policy comparisons, distributional vulnerability, and assumption-specific uncertainty projection. This extended manual presents the data contract, theoretical model, command selection and six synthetic applications with independent reference calculations, executable examples and a separate native validation protocol and author-reported application results. Version 0.7.1 requires Stata 17 or later and is distributed under the MIT license. It is not a general causal estimator, a fitted demand model, or a complex-survey inference package.
+ECOBOUNDS is a Stata and Mata toolkit for weighted finite-state partial identification, robust policy comparisons, distributional vulnerability, and assumption-specific uncertainty projection. This extended manual presents the data contract, theoretical model, command selection and six synthetic applications with independent reference calculations, executable examples and a separate native validation protocol and author-reported application results. Version 0.7.2 requires Stata 17 or later and is distributed under the MIT license. It is not a general causal estimator, a fitted demand model, or a complex-survey inference package.
 \end{abstract}
 \noindent\textit{Keywords:} Partial identification, policy microsimulation, linear programming, welfare analysis, Stata.\\
-\noindent\textit{Software DOI:} \href{https://doi.org/10.5281/zenodo.25656569}{10.5281/zenodo.25656569}.
+\noindent\textit{Historical software DOI (version 0.7.1):} \href{https://doi.org/10.5281/zenodo.25656569}{10.5281/zenodo.25656569}.
 \setcounter{tocdepth}{1}
 \makeatletter\renewcommand{\l@section}{\@dottedtocline{1}{0em}{3em}}\makeatother
 \tableofcontents
@@ -54,7 +54,7 @@ from the fixed release tag for reproducibility:
 \begin{stata}
 clear all
 net install ecobounds, ///
-    from("https://raw.githubusercontent.com/ABOUFARASSE/ecobounds/v0.7.1/") ///
+    from("https://raw.githubusercontent.com/ABOUFARASSE/ecobounds/v0.7.2/") ///
     replace
 which ecobounds
 ecobounds buildinfo
@@ -65,20 +65,19 @@ Alternatively, extract the release archive and point Stata at the folder
 containing ecobounds.pkg.
 
 \begin{stata}
-net install ecobounds, from("C:/path/to/ECOBOUNDS_0.7.1") replace
+net install ecobounds, from("C:/path/to/ECOBOUNDS_0.7.2") replace
 which ecobounds
 ecobounds buildinfo
 help ecobounds
 \end{stata}
 
-The build must be 0.7.1. Installation from the public tag was confirmed
-by the author. The version is archived on Zenodo. SSC availability was confirmed by the author. To install or refresh from SSC:
+The build must be 0.7.2. Use the fixed tag after publication. SSC still distributes 0.7.1; the command below installs the earlier build, not 0.7.2:
 \begin{stata}
 ssc install ecobounds, replace
 ecobounds buildinfo
 help ecobounds
 \end{stata}
-The documentation revision 0.7.2-doc changes help only. The updated SSC help becomes available once the maintainer processes the update. The new help can also be installed from the GitHub main branch after publication (use the frozen tag for the original archived release).
+The version-specific DOI for 0.7.2 will be assigned on archive publication. The 0.7.1 DOI remains historical.
 
 \subsection{A first reproducible
 demonstration}\label{a-first-reproducible-demonstration}
@@ -358,7 +357,7 @@ fitted demand model.
 \clearpage
 \subsection{Evidence and release gate}\label{evidence-and-release-gate}
 
-On Windows/Stata 17 IC, 0.7.1 passed 19/19 blocks (including preflight),
+Historical evidence: on Windows/Stata 17 IC, 0.7.1 passed 19/19 blocks (including preflight),
 120/120 core cases, 55/55 H01 fixtures, and isolated installation with
 22/22 ado/help paths. Counts overlap. Twelve initially uncertified LP
 solutions were resolved by Mode 1; direct Mode 2 matched four
@@ -383,6 +382,11 @@ Direct Mode 2 reference-state endpoints checked & 4/4 PASS \\
 \par\smallskip\footnotesize\textit{Notes:} Stata 17 IC, Windows. Author-supplied evidence. Counts overlap; the direct diagnostic is not evidence that automatic Mode 2 activation succeeds in all settings.
 \end{table}
 
+
+\subsection{Numerical robustness in version 0.7.2}
+For a group objective vector $c$, the implementation now divides by $a=\max_j |c_j|$ whenever positive, and by $1$ otherwise. This positive scaling preserves the minimizers and maximizers and the original outcome units. All four existing scaling sites are updated, with no change to feasible sets, retry logic, solver tolerances or witness schema. It improves small-objective conditioning but does not guarantee numerical accuracy for arbitrary ill-conditioned problems.
+
+The release build 0.7.2 passed 12/12 native blocks and 1,790 overlapping detailed records on Stata 17 for Windows on 27 December 2026: 450 historical benchmarks, 599 extended actions, 324 scale checks and other tests. The maximum normalized endpoint errors were $8.48\times 10^{-9}$ and $1.03\times 10^{-8}$ for extended and scale checks, respectively, against a gate of $10^{-6}$. All 28 installed ado/help paths passed, and the author confirmed correct help display and links. Consult VALIDATION.md and the public synthetic output evidence; survey-derived GHS fixtures and output rows remain private.
 
 \subsection{Reading the native evidence}
 The direct retry diagnostic exercises the reference-state formulation on four endpoints of a historical fixture. It does not establish that the retry is invoked automatically in all relevant cases. A solver result is accepted only after the algorithm reports convergence and the allocation satisfies the original feasibility conditions at the specified tolerance. The initial uncertified attempts are therefore not counted as successful endpoints. The final validation counts refer to overlapping test families rather than independent observations or a statistical estimate of the defect rate.
@@ -452,7 +456,7 @@ If restrictions are tightened without altering the target or outcome, the feasib
 
 \clearpage
 \section{Six reproducible economic applications}
-All examples in this section use synthetic data constructed in Stata. They are illustrative, not estimates for any country or actual programme. Every numerical reference except the broad containment check in Application 2 is independently calculated with a SciPy/HiGHS joint-mass linear programme or closed-form formula. The companion do-file checks the values against the installed 0.7.1 software. The author reported six successful native application blocks (A1--A6, return code zero) on 26 December 2026 using the corrected runner, and independently confirmed the standalone witness example. The full new application log was not supplied for this documentation revision. Previously validated release results remain separate.
+All examples in this section use synthetic data constructed in Stata. They are illustrative, not estimates for any country or actual programme. Every numerical reference except the broad containment check in Application 2 is independently calculated with a SciPy/HiGHS joint-mass linear programme or closed-form formula. The companion suite checks the values against the distributed 0.7.2 software. Historical 0.7.1 and development results are separate. All six application blocks (A1--A6) passed again in the release build 0.7.2 on 27 December 2026; the supplied native outputs were reviewed.
 
 \subsection{Application 1: Carbon pricing and household welfare}
 \textit{Question.} How much compensation might households require if the ability to avoid a higher energy price is unknown?
@@ -1038,7 +1042,7 @@ For a paper, show the target and units; the sources of the roster, margins and c
 
 \clearpage
 \section{Validation and reproducibility of the extended guide}
-The 0.7.1 source code and release archive are unchanged by this documentation supplement. Historical native testing is described in the earlier release validation section. The six extended examples were designed after that release and have independent reference calculations. The author reported six of six native application blocks passing and a standalone witness validation pass on 26 December 2026. These new status messages are author-supplied; the full application log was not inspected for this revision. No real survey observations, estimated elasticities or policy parameters are included.
+The earlier 0.7.1 release archive remains unchanged. Version 0.7.2 incorporates the tested development candidate normalization correction. Historical native testing is described in the earlier release validation section. The six extended examples were designed after that release and have independent reference calculations. The author-executed 0.7.2 release validation passed all six native application blocks and all 12 saved-witness/report tests on 27 December 2026; the supplied native outputs were reviewed. No real survey observations, estimated elasticities or policy parameters are included.
 
 \begin{table}[H]\centering\small
 \caption{Application checks: independent reference and author-reported native status}
@@ -1054,21 +1058,18 @@ A6 & Fixed-roster counts and joint margin/cost projection & LP, CP and Hoeffding
 \end{tabularx}
 \end{table}
 
-\noindent Run the supplied do-file from an extracted directory in Stata 17 or later after loading build 0.7.1. It clears the current dataset and disables variable-name abbreviation.
+\noindent Run the supplied do-file from an extracted directory in Stata 17 or later after loading build 0.7.2. It clears the current dataset and disables variable-name abbreviation.
 \begin{stata}
 clear all
 set more off
 ecobounds buildinfo
-do RUN_MANUAL_VALIDATION_FIXED.do
+do legacy/RUN_MANUAL_VALIDATION_FIXED.do
 type "manual_validation_output/results.csv"
 \end{stata}
 The corrected runner constructs the synthetic tables using generate/replace rather than nested input/end blocks. Run the entire example or do-file in a single scope so that temporary-file macros remain defined. The test writes a text log and a CSV with one block status per application. Any nonzero return code is a failure requiring examination; it is not automatically a software defect, since an example or environment can also be at fault. Retain the log and CSV for diagnosis. Reference endpoints are stored separately in REFERENCE\_ENDPOINTS.csv; Python is optional and is needed only to rerun the independent benchmark.
 
-\subsection{Documentation revision 0.7.2-doc}
-The redesigned Stata help contains 17 pages, including six thematic guides: getting started, methods, examples, postestimation, troubleshooting and references. All 11 computational ado files are unchanged. Phase 13A RC1 passed 43 of 43 native checks on Stata 17 IC for Windows: 28 installed paths, one build check, 13 examples and one negative-option block. The author confirmed correct Viewer rendering. Phase 13B changes only status wording; consult the validation record before publication. Test results are not additive to previous validation counts.
-\subsection{Release checklist}
-The SSC update source archive contains eleven unchanged ado files, seventeen help files, the license and a reproducible example. The archive maintainer generates the package descriptor. Before submission, verify that command names do not collide with existing Stata or SSC commands, run with variable abbreviation disabled, and make the software version and dependencies explicit. Consult the archive instructions cited below. The manual is an optional additional aid, not a prerequisite or evidence of SSC acceptance.
-
+\subsection{Documentation and release checklist}
+The 17 Stata help pages include six thematic guides. The historical documentation suite passed 43/43 checks on Stata 17 IC for Windows. The 0.7.2 help is aligned with the computational correction; the author confirmed correct Viewer display and links. Run the synthetic validation archive's MASTER\_PHASE14D.do in a clean Stata session, and review all help pages. SSC remains at version 0.7.1 until a separate update.
 \section{Frequently asked questions}
 \subsection*{Why does a point estimate lie inside a wide interval?}
 A point calculation based on a specific assignment may be feasible but need not be identified by the observed information. Width measures ambiguity conditional on the supplied data and restrictions, not a standard error.
@@ -1111,10 +1112,9 @@ StataCorp. \textit{Mata Reference Manual: LinearProgram}. \url{https://www.stata
 }
 
 Aboufarasse, Badr. 2026. \emph{ECOBOUNDS: Partial Identification for
-Policy Microsimulation} (Version 0.7.1) {[}Computer software{]}. Zenodo.
-\url{https://doi.org/10.5281/zenodo.25656569}. MIT license.
+Policy Microsimulation} (Version 0.7.2) {[}Computer software{]}. GitHub. MIT license. Historical version 0.7.1 DOI: \url{https://doi.org/10.5281/zenodo.25656569}.
 
-Release: \url{https://github.com/ABOUFARASSE/ecobounds/releases/tag/v0.7.1}.
+Release: \url{https://github.com/ABOUFARASSE/ecobounds/releases/tag/v0.7.2}.
 
 Website: \url{https://aboufarasse.github.io/ecobounds/}.
 

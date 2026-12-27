@@ -1,8 +1,8 @@
-# ECOBOUNDS 0.7.1 — Quick user guide
+# ECOBOUNDS 0.7.2 — Quick user guide
 
 Badr Aboufarasse, PhD | Updated 26 December 2026 | MIT
 
-For the extended manual, see [USER_MANUAL.pdf](USER_MANUAL.pdf) ([LaTeX source](USER_MANUAL.tex)) and the [application replication archive](ECOBOUNDS_0.7.1_MANUAL_REPLICATION.zip). Software DOI: https://doi.org/10.5281/zenodo.25656569.
+For the extended manual, see [USER_MANUAL.pdf](USER_MANUAL.pdf) ([LaTeX source](USER_MANUAL.tex)) and the [application replication archive](ECOBOUNDS_0.7.2_VALIDATION.zip). Historical 0.7.1 DOI: https://doi.org/10.5281/zenodo.25656569.
 
 ## 1. Getting started
 
@@ -13,7 +13,7 @@ ECOBOUNDS computes lower and upper identification bounds when household outcomes
 Requires Stata 17 or later. Native validation of version 0.7.1 passed on Stata 17 IC for Windows. No external Stata packages are needed. Extract the archive, and point Stata at the folder containing ecobounds.pkg.
 
 ```stata
-net install ecobounds, from("C:/path/to/ECOBOUNDS_0.7.1") replace
+net install ecobounds, from("C:/path/to/ECOBOUNDS_0.7.2") replace
 which ecobounds
 ecobounds buildinfo
 help ecobounds
@@ -22,13 +22,11 @@ help ecobounds
 Alternatively, install the pinned GitHub version:
 
 ```stata
-net install ecobounds, from("https://raw.githubusercontent.com/ABOUFARASSE/ecobounds/v0.7.1/") replace
+net install ecobounds, from("https://raw.githubusercontent.com/ABOUFARASSE/ecobounds/v0.7.2/") replace
 ecobounds buildinfo
 ```
 
-For SSC use ssc install ecobounds, replace. The updated help becomes available from SSC after the maintainer updates the archive. For the current GitHub documentation use net install ecobounds, from("https://raw.githubusercontent.com/ABOUFARASSE/ecobounds/main/") replace after publication on main.
-
-The build must be 0.7.1. SSC availability was confirmed by the author. The 0.7.2-doc revision updates help only; the computational build remains 0.7.1. Do not confuse an earlier installed version with this one.
+SSC still installs 0.7.1. For 0.7.2 use the local archive or the fixed GitHub tag once published. Expected build: 0.7.2.
 
 ### A first reproducible demonstration
 
@@ -147,8 +145,9 @@ On Windows/Stata 17 IC, 0.7.1 passed 19/19 blocks (including preflight), 120/120
 
 Manski (2003), Partial Identification of Probability Distributions, https://doi.org/10.1007/b97478. Imbens and Manski (2004), Econometrica, https://doi.org/10.1111/j.1468-0262.2004.00555.x. Clopper and Pearson (1934), Biometrika, https://doi.org/10.1093/biomet/26.4.404. Hoeffding (1963), JASA, https://doi.org/10.1080/01621459.1963.10500830. StataCorp, Mata LinearProgram, https://www.stata.com/manuals/m-5linearprogram.pdf.
 
-Cite: Aboufarasse, Badr (2026). ECOBOUNDS: Partial Identification for Policy Microsimulation (version 0.7.1) [Stata software]. Zenodo. https://doi.org/10.5281/zenodo.25656569. MIT license.
+Cite version 0.7.2 via the fixed GitHub tag; old DOI https://doi.org/10.5281/zenodo.25656569 identifies version 0.7.1 only.
 
-## Documentation revision 0.7.2-doc
 
-The 17 Stata help pages include six thematic guides. The Phase 13A RC1 suite passed 43/43 native checks on Windows and the author confirmed Viewer rendering. See [validation scripts](ECOBOUNDS_0.7.2-doc_HELP_VALIDATION.zip) and [validation record](../VALIDATION.md). The revision does not change the 11 ado files or the software DOI.
+## Version 0.7.2
+The release build 0.7.2 passed all 12 master blocks and 1,790 detailed test records on Stata 17 Windows x86-64 (27 December 2026), including 450 historical benchmarks, 599 extended actions, 324 scale checks and 33 GHS aggregate-derived checks. Counts overlap; timing includes repeated runs and warmups. The 28 installed ado/help files matched the distributed sources after newline normalization, and the author confirmed correct Viewer rendering and help links. The public evidence excludes GHS aggregate rows and private logs. No peer review, other platform certification or guarantees for arbitrary ill-conditioning are claimed.
+Positive objective normalization at all four existing scaling paths also scales up small objectives. See VALIDATION.md.
