@@ -1,0 +1,21 @@
+{
+  "title": "ecobounds: Partial Identification for Policy Microsimulation",
+  "description": "Stata toolkit for weighted finite-state identification bounds, robust policy comparisons and assumption-specific uncertainty projection. Version 0.7.2 improves objective normalization, including small objectives; includes synthetic validation and documentation. The release build passed 12 native blocks and 1,790 overlapping detailed records in Stata 17 on Windows on 27 December 2026; public evidence is synthetic only. SSC remains at 0.7.1. Published software release DOI: https://doi.org/10.5281/zenodo.25671857. Documentation cross-reference added after publication; the DOI identifies the existing 0.7.2 record, not a future release. See ARCHIVE_PROVENANCE.md.",
+  "creators": [
+    {
+      "name": "Aboufarasse, Badreddine",
+      "orcid": "0009-0001-1209-8872"
+    }
+  ],
+  "version": "0.7.2",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "mit",
+  "keywords": [
+    "Stata",
+    "partial identification",
+    "policy microsimulation",
+    "identification bounds",
+    "applied econometrics"
+  ]
+}
