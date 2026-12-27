@@ -2,7 +2,7 @@
 
 Badr Aboufarasse, PhD | Updated 27 December 2026 (documentation only) | MIT
 
-For the extended manual, see [USER_MANUAL.pdf](USER_MANUAL.pdf) ([LaTeX source](USER_MANUAL.tex)) and the [application replication archive](ECOBOUNDS_0.7.2_VALIDATION.zip). Software DOI for 0.7.2: https://doi.org/10.5281/zenodo.25671857. Historical 0.7.1 DOI: https://doi.org/10.5281/zenodo.25656569.
+For the extended manual, see [USER_MANUAL.pdf](USER_MANUAL.pdf) ([LaTeX source](USER_MANUAL.tex)) and the [application replication archive](ECOBOUNDS_0.7.2_VALIDATION.zip). Software DOI for 0.7.2: https://doi.org/10.5281/zenodo.25671857. Historical 0.7.1 DOI: https://doi.org/10.5281/zenodo.25656569. Archived documentation revision **0.7.2-doc** (27 December 2026): [10.5281/zenodo.25692612](https://doi.org/10.5281/zenodo.25692612). All-version (concept) DOI: [10.5281/zenodo.25656568](https://doi.org/10.5281/zenodo.25656568).
 
 ## 1. Getting started
 
@@ -153,7 +153,7 @@ On Windows/Stata 17 IC, 0.7.1 passed 19/19 blocks (including preflight), 120/120
 
 Manski (2003), Partial Identification of Probability Distributions, https://doi.org/10.1007/b97478. Imbens and Manski (2004), Econometrica, https://doi.org/10.1111/j.1468-0262.2004.00555.x. Clopper and Pearson (1934), Biometrika, https://doi.org/10.1093/biomet/26.4.404. Hoeffding (1963), JASA, https://doi.org/10.1080/01621459.1963.10500830. StataCorp, Mata LinearProgram, https://www.stata.com/manuals/m-5linearprogram.pdf.
 
-Cite version 0.7.2 via https://doi.org/10.5281/zenodo.25671857 and the fixed GitHub tag; old DOI https://doi.org/10.5281/zenodo.25656569 identifies version 0.7.1 only.
+Cite version 0.7.2 via https://doi.org/10.5281/zenodo.25671857 and the fixed GitHub tag; old DOI https://doi.org/10.5281/zenodo.25656569 identifies version 0.7.1 only. The revised help and full manual are archived under [10.5281/zenodo.25692612](https://doi.org/10.5281/zenodo.25692612) (0.7.2-doc). The concept DOI [10.5281/zenodo.25656568](https://doi.org/10.5281/zenodo.25656568) identifies all versions; cite the version-specific DOI for reproducibility.
 
 
 ## Version 0.7.2
