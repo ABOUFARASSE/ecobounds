@@ -26,7 +26,15 @@ net install ecobounds, from("https://raw.githubusercontent.com/ABOUFARASSE/ecobo
 ecobounds buildinfo
 ```
 
-SSC still installs 0.7.1. For 0.7.2 use the local archive or the published fixed GitHub tag. Expected build: 0.7.2.
+SSC is updated separately; check the build. For the revised documentation, install from the main branch:
+
+```stata
+net install ecobounds, from("https://raw.githubusercontent.com/ABOUFARASSE/ecobounds/main/") replace
+ecobounds buildinfo
+help ecobounds
+```
+
+Expected build: 0.7.2. The fixed tag preserves the original documentation. The revised manual is the authoritative reference. [Reproduce the 55 native documentation checks](ECOBOUNDS_0.7.2_DOCUMENTATION_CHECKS.zip).
 
 ### A first reproducible demonstration
 

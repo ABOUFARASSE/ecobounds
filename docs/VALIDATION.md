@@ -46,3 +46,11 @@ Timing varies by execution environment and machine load; no causal performance i
 
 ## Release decision
 Release-labelled 0.7.2 passed the native gate. The source and help files are preserved byte-for-byte from the Phase 14D payload, including historical references to development evidence in the help files. Published on GitHub and Zenodo; the version-specific DOI is [10.5281/zenodo.25671857](https://doi.org/10.5281/zenodo.25671857). SSC remains at 0.7.1; the preceding DOI https://doi.org/10.5281/zenodo.25656569 identifies only that version. The Phase 14F documentation update does not change computational files or validation outputs. See [ARCHIVE_PROVENANCE.md](https://github.com/ABOUFARASSE/ecobounds/blob/main/ARCHIVE_PROVENANCE.md).
+
+## Documentation revision — 27 December 2026
+
+The 11 computational ado files (build 0.7.2), installation manifest and example distributed with the package are byte-identical to the previous distribution. All 17 Stata help files were revised and the extended 25-page manual (PDF and LaTeX) was updated. The native author-executed documentation suite passed 55/55 records: 28 source paths, 1 build assertion, 14 help examples, 10 manual examples, 1 expected-error family and 1 SSC example. The author confirmed correct help rendering; external links were not individually verified by this native test. The tests are overlapping checks, not independent observations. A private log clock discrepancy prevents independently establishing the exact execution date. No raw survey data or private machine logs are published.
+
+The previous computational release validation is retained above as historical evidence. A subsequent author-executed Stata 18 Windows computational gate also passed 16/16 blocks (1,757 overlapping baseline records and five targeted checks); see the revised manual for scope. These counts must not be added together. The original release DOI remains 10.5281/zenodo.25671857; the revised documentation is a separate archival snapshot, not an altered historical tag. SSC distribution is controlled separately.
+
+[Native documentation results](https://github.com/ABOUFARASSE/ecobounds/blob/main/validation/native_documentation_072/results.csv) · [Test suite](ECOBOUNDS_0.7.2_DOCUMENTATION_CHECKS.zip).

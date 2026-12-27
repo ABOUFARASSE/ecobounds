@@ -45,3 +45,9 @@
 
 ## 0.7.0-beta
 - Earlier GitHub public beta; superseded by 0.7.1.
+
+## 0.7.2 — documentation revision (27 December 2026)
+- Revised 17 SMCL help pages, clarified syntax, options, returned results, assumptions and limitations.
+- Updated the 25-page user manual (PDF and LaTeX), with expanded examples, numerical evidence and interpretation.
+- Added a reproducible synthetic documentation-test suite and author-executed 55/55 result CSV.
+- No changes to the 11 ado programs, computational build, package manifest or SSC distribution. The original release tag and DOI continue to identify the original snapshot.
