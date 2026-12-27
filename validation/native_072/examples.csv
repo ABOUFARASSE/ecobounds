@@ -1,0 +1,15 @@
+name,return_code,pass
+unrestricted,0,1
+core,0,1
+groups_multistate,0,1
+cv,0,1
+infer,0,1
+popinfer,0,1
+clusterbands,0,1
+costbands,0,1
+joint_bands,0,1
+gap,0,1
+gapinfer,0,1
+gapproj,0,1
+gapbands,0,1
+NEGATIVE,0,1
